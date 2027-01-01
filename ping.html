@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>全球延迟与测速 · IP镜 SuIP Mirror — 节点 Ping、抖动、下载上传</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230071e3'/%3E%3Cstop offset='.55' stop-color='%2364d2ff'/%3E%3Cstop offset='1' stop-color='%23bf5af2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='24' cy='24' r='4.5' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="keywords" content="ping测试,全球延迟,节点延迟,网络延迟,抖动测试,丢包率,下载测速,上传测速,网速测试,带宽测试,东京延迟,新加坡延迟,香港延迟,美国延迟,欧洲延迟,ping test,latency test,speed test,download speed,upload speed,jitter,packet loss,测速网站,延迟怎么看,游戏延迟,跨国延迟,IP查询,IP地址,公网IP,我的IP,IP归属地,IP定位,IPv4,IPv6,ASN,运营商,IP信誉,黑名单,DNS泄露,WebRTC泄露,浏览器指纹,网络诊断,延迟测试,测速,IP工具,SuIP,IP镜,what is my ip,ip lookup,ip checker,network tools,latency,ping,proxy detection,vpn detection,出口IP,真实IP,隐私检测,风险评分,域名解析,whois,rdap,dns查询,ipv6检测,使用指南,网络工具箱,免费工具,在线工具,ip address,public ip,geolocation,timezone,isp lookup,asn lookup,ip reputation,blacklist check,ip段,子网计算,cidr,mac地址,ua查询,屏幕分辨率,时区查询,语言检测,canvas指纹,webgl,硬件检测,网络类型,连接类型,匿名检测,安全检测,欺诈评分,abuse检测,spam检测,邮件黑名单,域名黑名单,ai环境,chatgpt ip,gemini ip,claude ip">
+<link rel="canonical" href="https://ip.world-su.com/ping.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="全球延迟与测速 · IP镜 SuIP Mirror — 节点 Ping、抖动、下载上传">
+<meta property="og:description" content="16 个全球节点延迟测试（最小/平均/最大/抖动/失败率）、自定义主机延迟、Cloudflare 下载与上传测速，浏览器直测。">
+<meta property="og:url" content="https://ip.world-su.com/ping.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="全球延迟与测速 · IP镜 SuIP Mirror — 节点 Ping、抖动、下载上传">
+<meta name="twitter:description" content="16 个全球节点延迟测试（最小/平均/最大/抖动/失败率）、自定义主机延迟、Cloudflare 下载与上传测速，浏览器直测。">
+<meta name="description" content="16 个全球节点延迟测试（最小/平均/最大/抖动/失败率）、自定义主机延迟、Cloudflare 下载与上传测速，浏览器直测。">
+<link rel="stylesheet" href="/shared.css">
+</head><body>
+<nav><div class="navin"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset=".55" stop-color="#64d2ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="none" stroke="url(#lg)" stroke-width="5"/><path d="M14 31a13 13 0 0 1 20-14" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="4.5" fill="url(#lg)"/></svg>IP镜 <span class="mut" style="font-weight:500;font-size:14px">SuIP Mirror</span></a><a class="nl" href="/">我的 IP</a><a class="nl" href="/dns.html">DNS 查询</a><a class="nl" href="/whois.html">WHOIS</a><a class="nl" href="/ping.html" aria-current="page">全球延迟</a><a class="nl" href="/ipv6.html">IPv6 检测</a><a class="nl" href="/guide.html">使用指南</a><span class="sp"></span><button class="btn g" id="themeBtn">深色</button></div></nav>
+<main>
+<h1>全球延迟与测速</h1><p class="sub">16 个节点横向对比，再测下载与上传。</p>
+
+<section class="card"><h2>全球节点延迟</h2>
+<p class="hint">浏览器向各地区域名入口发 fetch 计时（含 DNS+TLS 握手），不是 ICMP ping，数值会比真 ping 高；同一网络下横向对比、看抖动最有意义。入口为 Anycast 时实际落点由运营商路由决定。</p>
+<p class="row"><button class="btn" id="latBtn">开始测试</button>
+<label class="mut small">每节点次数 <select id="rounds" style="min-height:44px;border-radius:10px;padding:6px 10px">
+<option>3</option><option selected>5</option><option>8</option></select></label>
+<span class="mut small" id="latMsg"></span></p>
+<div class="grid" id="latGrid"></div></section>
+
+<section class="card"><h2>自定义主机延迟</h2>
+<form class="search" id="pf"><input id="host" placeholder="域名，如 github.com" autocomplete="off">
+<button class="btn" type="submit">测 8 次</button></form>
+<div id="pout" style="margin-top:14px"></div></section>
+
+<section class="card"><h2>下载 / 上传测速</h2>
+<p class="hint">经 Cloudflare 测速端点（speed.cloudflare.com）。下载约 25MB、上传约 10MB，流量敏感时慎点；结果受浏览器与单连接限制，通常低于运营商标称带宽。</p>
+<p class="row"><button class="btn" id="downBtn">测下载</button><b id="downOut" style="font-variant-numeric:tabular-nums"></b></p>
+<p class="row"><button class="btn g" id="upBtn">测上传</button><b id="upOut" style="font-variant-numeric:tabular-nums"></b></p>
+<div class="bar"><i id="speedBar" style="width:0%"></i></div>
+<p class="mut small" id="speedNote"></p></section>
+
+<section class="card"><h2>延迟怎么读</h2><div class="grid">
+<div class="tool"><h3>&lt; 50 ms</h3><p class="mut small">同城/邻近地区，游戏与会议都跟手。</p></div>
+<div class="tool"><h3>50–150 ms</h3><p class="mut small">跨省或邻国，日常与视频无感。</p></div>
+<div class="tool"><h3>150–300 ms</h3><p class="mut small">跨洲常见，网页首开慢一拍。</p></div>
+<div class="tool"><h3>抖动更重要</h3><p class="mut small">最大值与最小值差大，说明线路不稳，比平均值更影响体验。</p></div>
+</div></section>
+
+</main>
+<footer>IP镜 · SuIP Mirror · <a href="/">IP 检测</a> · <a href="/dns.html">DNS</a> · <a href="/whois.html">WHOIS</a> · <a href="/ping.html">延迟测速</a> · <a href="/ipv6.html">IPv6</a> · <a href="/guide.html">指南</a><br>
+结果来自公开接口与浏览器本地信号，为估算参考，不构成账号可用性保证。</footer>
+<script src="/shared.js"></script>
+<script>
+const {$,esc,timed,tag,num}=SuIP;
+const NODES=[["东京","https://www.google.co.jp"],["大阪入口","https://www.yahoo.co.jp"],
+["首尔","https://www.google.co.kr"],["香港","https://www.google.com.hk"],
+["台北","https://www.google.com.tw"],["新加坡","https://www.google.com.sg"],
+["悉尼","https://www.google.com.au"],["孟买","https://www.google.co.in"],
+["法兰克福","https://www.google.de"],["伦敦","https://www.google.co.uk"],
+["巴黎","https://www.google.fr"],["阿姆斯特丹","https://www.google.nl"],
+["弗吉尼亚","https://www.google.com"],["多伦多","https://www.google.ca"],
+["圣保罗","https://www.google.com.br"],["约翰内斯堡","https://www.google.co.za"]];
+function stats(rs){const ok=rs.filter(x=>x!=null);
+ if(!ok.length)return null;
+ const min=Math.min(...ok),max=Math.max(...ok);
+ const avg=Math.round(ok.reduce((a,b)=>a+b,0)/ok.length);
+ return{min,max,avg,jitter:max-min,loss:Math.round((rs.length-ok.length)/rs.length*100)}}
+$("latBtn").onclick=async()=>{const rounds=+$("rounds").value;
+ $("latBtn").disabled=true;$("latMsg").textContent="测试中（"+NODES.length+" 节点 × "+rounds+" 次）…";
+ $("latGrid").innerHTML=NODES.map(n=>`<div class="tool"><h3>${esc(n[0])}</h3><span class="mut">测试中…</span></div>`).join("");
+ let done=0;
+ await Promise.all(NODES.map(async(n,i)=>{const rs=[];
+  for(let k=0;k<rounds;k++)rs.push(await timed(n[1]+"/robots.txt",6000));
+  const s=stats(rs);done++;
+  $("latGrid").children[i].innerHTML=`<h3>${esc(n[0])}</h3>`+(s?
+   `<b style="font-size:24px" data-v="0">${s.min}</b> <span class="mut small">ms 最小</span>
+    <div class="bar"><i style="width:${Math.max(4,100-Math.min(96,s.min/4))}%"></i></div>
+    <p class="mut small">平均 ${s.avg} · 最大 ${s.max} · 抖动 ${s.jitter} ms · 失败 ${s.loss}%</p>`
+   :tag("不可达","bad"));
+  const b=$("latGrid").children[i].querySelector("b");if(b&&s)num(b,s.min);
+  $("latMsg").textContent="已完成 "+done+" / "+NODES.length;}));
+ $("latMsg").textContent="完成。数值含 TLS 握手，横向对比看相对快慢与抖动。";
+ $("latBtn").disabled=false;$("latBtn").textContent="重新测试"};
+$("pf").onsubmit=async e=>{e.preventDefault();
+ const host=$("host").value.trim().replace(/^https?:\/\//,"").split("/")[0];
+ if(!host)return;$("pout").innerHTML='<p class="mut">测试中…</p>';
+ const rs=[];for(let i=0;i<8;i++){rs.push(await timed("https://"+host+"/robots.txt",6000));
+  $("pout").innerHTML="<p>"+rs.map((m,i)=>tag("#"+(i+1)+" "+(m==null?"超时":m+" ms"),m==null?"bad":"ok")).join("")+"</p>"}
+ const s=stats(rs);
+ $("pout").innerHTML+="<p>"+(s?`最小 <b>${s.min} ms</b> · 平均 ${s.avg} · 最大 ${s.max} · 抖动 ${s.jitter} ms · 失败 ${s.loss}%`
+  :"全部超时：该主机可能拦截跨域探测或不可达")+"</p>";};
+async function download(){const btn=$("downBtn");btn.disabled=true;$("downOut").textContent="测速中…";
+ try{const t0=performance.now();
+  const r=await fetch("https://speed.cloudflare.com/__down?bytes=25000000",{cache:"no-store"});
+  const reader=r.body.getReader();let got=0;
+  for(;;){const{done,value}=await reader.read();if(done)break;got+=value.length;
+   const sec=(performance.now()-t0)/1000;
+   if(sec>0.4){const mbps=got*8/sec/1e6;num($("downOut"),mbps,{dec:1,suffix:" Mbps",dur:300});
+    $("speedBar").style.width=Math.min(100,mbps)+"%";}}
+  const sec=(performance.now()-t0)/1000,mbps=got*8/sec/1e6;
+  num($("downOut"),mbps,{dec:1,suffix:" Mbps"});
+  $("speedNote").textContent="下载 "+(got/1048576).toFixed(1)+" MB / "+sec.toFixed(1)+" s（单连接估算）";
+ }catch(e){$("downOut").textContent="测速失败（端点不可达）"}
+ btn.disabled=false}
+async function upload(){const btn=$("upBtn");btn.disabled=true;$("upOut").textContent="测速中…";
+ try{const payload=new Blob([new Uint8Array(10*1024*1024)]);
+  const t0=performance.now();
+  const r=await fetch("https://speed.cloudflare.com/__up",{method:"POST",body:payload,cache:"no-store"});
+  if(!r.ok)throw new Error(r.status);await r.text();
+  const sec=(performance.now()-t0)/1000,mbps=payload.size*8/sec/1e6;
+  num($("upOut"),mbps,{dec:1,suffix:" Mbps"});
+  $("speedNote").textContent="上传 10 MB / "+sec.toFixed(1)+" s（单连接估算）";
+ }catch(e){$("upOut").textContent="上传测速失败（端点拒绝或网络问题）"}
+ btn.disabled=false}
+$("downBtn").onclick=download;$("upBtn").onclick=upload;
+</script>
+</body></html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WHOIS / RDAP 查询 · IP镜 SuIP Mirror — 域名、IP、ASN 注册信息</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230071e3'/%3E%3Cstop offset='.55' stop-color='%2364d2ff'/%3E%3Cstop offset='1' stop-color='%23bf5af2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='24' cy='24' r='4.5' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="keywords" content="whois查询,域名whois,ip whois,asn查询,rdap查询,域名注册信息,域名到期,注册商查询,域名状态,域名服务器,ip网段,ip分配,注册局,ripe,arin,apnic,iana,域名隐私保护,whois lookup,domain whois,ip whois lookup,rdap lookup,registrar,expiration date,nameserver,autnum,ip段查询,域名所有者,域名年龄,IP查询,IP地址,公网IP,我的IP,IP归属地,IP定位,IPv4,IPv6,ASN,运营商,IP信誉,黑名单,DNS泄露,WebRTC泄露,浏览器指纹,网络诊断,延迟测试,测速,IP工具,SuIP,IP镜,what is my ip,ip lookup,ip checker,network tools,speed test,latency,ping,proxy detection,vpn detection,出口IP,真实IP,隐私检测,风险评分,域名解析,whois,rdap,dns查询,ipv6检测,使用指南,网络工具箱,免费工具,在线工具,ip address,public ip,geolocation,timezone,isp lookup,asn lookup,ip reputation,blacklist check,ip段,子网计算,cidr,mac地址,ua查询,屏幕分辨率,时区查询,语言检测,canvas指纹,webgl,硬件检测,网络类型,连接类型,匿名检测,安全检测,欺诈评分,abuse检测,spam检测,邮件黑名单,域名黑名单">
+<link rel="canonical" href="https://ip.world-su.com/whois.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="WHOIS / RDAP 查询 · IP镜 SuIP Mirror — 域名、IP、ASN 注册信息">
+<meta property="og:description" content="域名、IPv4、IPv6、ASN 的 WHOIS/RDAP 查询：注册商、到期时间、状态、域名服务器、网段与实体，经 rdap.org 与 IANA 引导直达权威注册局。">
+<meta property="og:url" content="https://ip.world-su.com/whois.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WHOIS / RDAP 查询 · IP镜 SuIP Mirror — 域名、IP、ASN 注册信息">
+<meta name="twitter:description" content="域名、IPv4、IPv6、ASN 的 WHOIS/RDAP 查询：注册商、到期时间、状态、域名服务器、网段与实体，经 rdap.org 与 IANA 引导直达权威注册局。">
+<meta name="description" content="域名、IPv4、IPv6、ASN 的 WHOIS/RDAP 查询：注册商、到期时间、状态、域名服务器、网段与实体，经 rdap.org 与 IANA 引导直达权威注册局。">
+<link rel="stylesheet" href="/shared.css">
+</head><body>
+<nav><div class="navin"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset=".55" stop-color="#64d2ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="none" stroke="url(#lg)" stroke-width="5"/><path d="M14 31a13 13 0 0 1 20-14" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="4.5" fill="url(#lg)"/></svg>IP镜 <span class="mut" style="font-weight:500;font-size:14px">SuIP Mirror</span></a><a class="nl" href="/">我的 IP</a><a class="nl" href="/dns.html">DNS 查询</a><a class="nl" href="/whois.html" aria-current="page">WHOIS</a><a class="nl" href="/ping.html">全球延迟</a><a class="nl" href="/ipv6.html">IPv6 检测</a><a class="nl" href="/guide.html">使用指南</a><span class="sp"></span><button class="btn g" id="themeBtn">深色</button></div></nav>
+<main>
+<h1>WHOIS / RDAP 查询</h1><p class="sub">域名、IP、ASN 的注册局登记信息，一次查清。</p>
+
+<section class="card"><h2>WHOIS / RDAP 查询</h2>
+<p class="hint">支持域名、IPv4、IPv6、ASN（如 AS13335）。优先经 rdap.org 转向权威注册局；若被拦截，自动改走 IANA RDAP 引导文件直达注册局。部分注册局隐藏联系人（隐私保护），查不到邮箱属正常。</p>
+<form class="search" id="f"><input id="q" placeholder="example.com / 1.1.1.1 / AS13335" autocomplete="off">
+<button class="btn" type="submit" id="go">查询</button></form>
+<p class="row" style="margin-top:12px">
+<button class="btn g chipbtn" data-q="example.com">example.com</button>
+<button class="btn g chipbtn" data-q="1.1.1.1">1.1.1.1</button>
+<button class="btn g chipbtn" data-q="AS13335">AS13335</button></p>
+<p class="mut small" id="msg"></p><div id="out"></div></section>
+
+<section class="card"><h2>怎么看结果</h2><div class="grid">
+<div class="tool"><h3>域名状态</h3><p class="mut small">clientTransferProhibited 是注册商锁，防误转出；pendingDelete 表示即将删除释放。</p></div>
+<div class="tool"><h3>到期时间</h3><p class="mut small">看 expiration 事件。过期后通常有宽限期与赎回期，价格与规则各注册商不同。</p></div>
+<div class="tool"><h3>IP 网段</h3><p class="mut small">startAddress–endAddress 是注册局登记的分配范围，不等于实际广播网段（见首页 RIPEstat）。</p></div>
+<div class="tool"><h3>查不到联系人</h3><p class="mut small">GDPR 与隐私保护使多数域名隐藏邮箱；可经注册商的转发表单联系。</p></div>
+</div></section>
+
+</main>
+<footer>IP镜 · SuIP Mirror · <a href="/">IP 检测</a> · <a href="/dns.html">DNS</a> · <a href="/whois.html">WHOIS</a> · <a href="/ping.html">延迟测速</a> · <a href="/ipv6.html">IPv6</a> · <a href="/guide.html">指南</a><br>
+结果来自公开接口与浏览器本地信号，为估算参考，不构成账号可用性保证。</footer>
+<script src="/shared.js"></script>
+<script>
+const {$,esc,jget,tag}=SuIP;
+let bootCache=null;
+async function bootstrap(){if(bootCache)return bootCache;
+ bootCache=await jget("https://data.iana.org/rdap/dns.json",9000);return bootCache}
+async function rdapFetch(url){let lastErr=null;
+ for(let i=0;i<2;i++){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(url,{signal:c.signal,headers:{"accept":"application/rdap+json"}});
+   if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}
+  catch(e){lastErr=e;if(/HTTP 4/.test(e.message))throw e}
+  finally{clearTimeout(t)}}
+ throw lastErr}
+async function lookup(q){
+ q=q.trim().replace(/^https?:\/\//,"").split("/")[0];
+ const asn=q.match(/^AS(\d+)$/i);
+ const kind=asn?"autnum":(/^\d+\.\d+\.\d+\.\d+$/.test(q)||q.includes(":"))?"ip":"domain";
+ const id=asn?asn[1]:q;
+ try{return{data:await rdapFetch("https://rdap.org/"+kind+"/"+encodeURIComponent(id)),src:"rdap.org → 权威注册局"}}
+ catch(e1){/* fall through to bootstrap / registries */}
+ if(kind==="domain"){
+  const tld=q.split(".").pop().toLowerCase();const boot=await bootstrap();
+  const svc=(boot.services||[]).find(s=>s[0].map(x=>x.toLowerCase()).includes(tld));
+  if(!svc)throw new Error("IANA 引导文件无 ."+tld+" 的 RDAP 服务（该后缀可能只提供传统 WHOIS）");
+  const base=svc[1][0].replace(/\/?$/,"/");
+  return{data:await rdapFetch(base+"domain/"+encodeURIComponent(q)),src:"IANA 引导 → "+base};
+ }
+ const regs=["https://rdap.db.ripe.net/","https://rdap.arin.net/registry/",
+  "https://rdap.apnic.net/","https://rdap.lacnic.net/rdap/","https://rdap.afrinic.net/rdap/"];
+ let lastErr=null;
+ for(const base of regs){try{return{data:await rdapFetch(base+kind+"/"+encodeURIComponent(id)),src:base}}
+  catch(e){lastErr=e}}
+ throw new Error("各注册局均无结果（"+(lastErr&&lastErr.message||"")+"），该地址可能未分配");
+}
+function vcard(ent){const out={};const arr=ent&&ent.vcardArray&&ent.vcardArray[1]||[];
+ arr.forEach(x=>{if(x[0]==="fn")out.name=x[3];if(x[0]==="org")out.org=Array.isArray(x[3])?x[3].join(" "):x[3];
+  if(x[0]==="email")out.email=x[3];if(x[0]==="tel")out.tel=x[3];
+  if(x[0]==="adr")out.adr=(x[3]||[]).filter(Boolean).join(", ")});
+ return out}
+function render(d,src){
+ const ev=(d.events||[]).map(e=>`<div><b>${esc(e.eventAction)}</b>${esc(String(e.eventDate||"").replace("T"," ").slice(0,19))}</div>`).join("");
+ const ents=(d.entities||[]).map(en=>{const v=vcard(en);
+  return `<div class="check"><span class="dot ok"></span><div><b>${esc((en.roles||[]).join(" / ")||"实体")}</b>
+   <p>${esc([v.name,v.org,v.email,v.tel,v.adr].filter(Boolean).join(" · ")||"联系信息已隐藏（隐私保护）")}</p>
+   <p class="mono">${esc(en.handle||"")}</p></div></div>`}).join("");
+ const ns=(d.nameservers||[]).map(n=>tag(n.ldhName||n.unicodeName)).join("");
+ const remarks=(d.remarks||[]).flatMap(r=>r.description||[]).join(" ");
+ $("out").innerHTML=`
+ <p>${tag("数据源："+src,"ok")} ${d.status?d.status.map(s=>tag(s)).join(""):""}</p>
+ <div class="kv">
+  <div><b>名称</b>${esc(d.ldhName||d.name||"—")}</div>
+  <div><b>句柄 Handle</b>${esc(d.handle||"—")}</div>
+  ${d.startAddress?`<div><b>网段</b>${esc(d.startAddress)} – ${esc(d.endAddress)}</div>`:""}
+  ${d.country?`<div><b>国家</b>${esc(d.country)}</div>`:""}
+  ${d.type?`<div><b>类型</b>${esc(d.type)}</div>`:""}
+  ${d.secureDNS?`<div><b>DNSSEC</b>${d.secureDNS.delegationSigned?"已签名":"未签名"}</div>`:""}
+  ${ev}</div>
+ ${ns?`<h3>域名服务器</h3><p>${ns}</p>`:""}
+ ${ents?`<h3>相关实体</h3>${ents}`:""}
+ ${remarks?`<h3>备注</h3><p class="mut small">${esc(remarks)}</p>`:""}
+ <details><summary>原始 RDAP JSON</summary><pre class="raw">${esc(JSON.stringify(d,null,2))}</pre></details>`;
+}
+async function run(q){$("msg").textContent="查询中（rdap.org → 注册局）…";$("go").disabled=true;$("out").innerHTML="";
+ try{const{data,src}=await lookup(q);render(data,src);$("msg").textContent="完成："+q;
+  history.replaceState(null,"","?q="+encodeURIComponent(q));}
+ catch(e){$("msg").textContent="查询失败："+e.message;$("out").innerHTML=tag("无结果","bad")}
+ $("go").disabled=false}
+$("f").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(q)run(q)};
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.q;run(b.dataset.q)});
+const q0=new URLSearchParams(location.search).get("q");
+if(q0){$("q").value=q0;run(q0)}
+</script>
+</body></html>

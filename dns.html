@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DNS 查询 · IP镜 SuIP Mirror — A/AAAA/MX/TXT 记录与邮箱体检</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230071e3'/%3E%3Cstop offset='.55' stop-color='%2364d2ff'/%3E%3Cstop offset='1' stop-color='%23bf5af2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='24' cy='24' r='4.5' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="keywords" content="dns查询,dns记录查询,a记录,aaaa记录,mx记录,txt记录,cname,ns记录,soa,ptr反向解析,caa,spf查询,dmarc查询,dkim查询,域名解析查询,doh,dns over https,cloudflare dns,google dns,ttl,dnssec,邮箱记录,dns传播,dns checker,dns lookup,mx lookup,spf checker,dmarc checker,nameserver,域名解析生效,IP查询,IP地址,公网IP,我的IP,IP归属地,IP定位,IPv4,IPv6,ASN,运营商,IP信誉,黑名单,DNS泄露,WebRTC泄露,浏览器指纹,网络诊断,延迟测试,测速,IP工具,SuIP,IP镜,what is my ip,ip lookup,ip checker,network tools,speed test,latency,ping,proxy detection,vpn detection,出口IP,真实IP,隐私检测,风险评分,域名解析,whois,rdap,ipv6检测,使用指南,网络工具箱,免费工具,在线工具,ip address,public ip,geolocation,timezone,isp lookup,asn lookup,ip reputation,blacklist check,ip段,子网计算,cidr,mac地址,ua查询,屏幕分辨率,时区查询,语言检测,canvas指纹,webgl,硬件检测,网络类型,连接类型,匿名检测,安全检测,欺诈评分,abuse检测,spam检测,邮件黑名单,域名黑名单">
+<link rel="canonical" href="https://ip.world-su.com/dns.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="DNS 查询 · IP镜 SuIP Mirror — A/AAAA/MX/TXT 记录与邮箱体检">
+<meta property="og:description" content="Cloudflare DoH + Google DoH 双解析器对比：A、AAAA、CNAME、MX、TXT、NS、SOA、PTR、CAA 记录查询，邮箱 MX/SPF/DMARC/DKIM 体检。">
+<meta property="og:url" content="https://ip.world-su.com/dns.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DNS 查询 · IP镜 SuIP Mirror — A/AAAA/MX/TXT 记录与邮箱体检">
+<meta name="twitter:description" content="Cloudflare DoH + Google DoH 双解析器对比：A、AAAA、CNAME、MX、TXT、NS、SOA、PTR、CAA 记录查询，邮箱 MX/SPF/DMARC/DKIM 体检。">
+<meta name="description" content="Cloudflare DoH + Google DoH 双解析器对比：A、AAAA、CNAME、MX、TXT、NS、SOA、PTR、CAA 记录查询，邮箱 MX/SPF/DMARC/DKIM 体检。">
+<link rel="stylesheet" href="/shared.css">
+</head><body>
+<nav><div class="navin"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset=".55" stop-color="#64d2ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="none" stroke="url(#lg)" stroke-width="5"/><path d="M14 31a13 13 0 0 1 20-14" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="4.5" fill="url(#lg)"/></svg>IP镜 <span class="mut" style="font-weight:500;font-size:14px">SuIP Mirror</span></a><a class="nl" href="/">我的 IP</a><a class="nl" href="/dns.html" aria-current="page">DNS 查询</a><a class="nl" href="/whois.html">WHOIS</a><a class="nl" href="/ping.html">全球延迟</a><a class="nl" href="/ipv6.html">IPv6 检测</a><a class="nl" href="/guide.html">使用指南</a><span class="sp"></span><button class="btn g" id="themeBtn">深色</button></div></nav>
+<main>
+<h1>DNS 查询</h1><p class="sub">双解析器对比，一眼看出记录、TTL 与 DNSSEC 状态。</p>
+
+<section class="card"><h2>DNS 记录查询</h2>
+<p class="hint">经 Cloudflare DNS-over-HTTPS（cloudflare-dns.com）查询，并与 Google DoH 对比一致性。浏览器直连公开接口，可能受网络与接口限流影响；TTL 为解析器缓存剩余秒数。</p>
+<form class="search" id="f"><input id="name" placeholder="域名，如 example.com" autocomplete="off" inputmode="url">
+<select id="type" aria-label="记录类型"><option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option><option>NS</option><option>SOA</option><option>PTR</option><option>SRV</option><option>CAA</option><option>DS</option><option>DNSKEY</option></select>
+<button class="btn" type="submit" id="go">查询</button>
+<button class="btn g" type="button" id="allBtn">查全部常用记录</button></form>
+<p class="row" id="presets" style="margin-top:12px"></p>
+<p class="mut small" id="msg"></p><div id="out"></div></section>
+
+<section class="card"><h2>邮箱记录体检</h2>
+<p class="hint">一次查 MX、SPF（TXT）、DMARC（_dmarc TXT）、DKIM（需填 selector）。只判断记录是否存在与基本格式，不发信验证。</p>
+<form class="search" id="mf"><input id="mdomain" placeholder="域名，如 example.com" autocomplete="off">
+<input id="selector" placeholder="DKIM selector（可选，如 default）" autocomplete="off" style="flex:.6">
+<button class="btn" type="submit">体检</button></form>
+<div id="mout" style="margin-top:14px"></div></section>
+
+<section class="card"><h2>记录类型速查</h2><div class="scroll"><table>
+<tr><th>类型</th><th>用途</th><th>常见问题</th></tr>
+<tr><td>A / AAAA</td><td>域名 → IPv4 / IPv6 地址</td><td>改解析后旧缓存未过期，看 TTL</td></tr>
+<tr><td>CNAME</td><td>别名指向另一域名</td><td>根域名通常不能用 CNAME</td></tr>
+<tr><td>MX</td><td>收信服务器与优先级</td><td>优先级数字越小越优先</td></tr>
+<tr><td>TXT</td><td>SPF、验证串等文本</td><td>SPF 超过 10 次 DNS 查询会失效</td></tr>
+<tr><td>NS / SOA</td><td>权威服务器 / 区域起始</td><td>换 DNS 服务商要改注册商处 NS</td></tr>
+<tr><td>CAA</td><td>限定可签发证书的 CA</td><td>签证书失败先查 CAA</td></tr>
+<tr><td>PTR</td><td>IP 反向解析（反写 in-addr.arpa）</td><td>发信 IP 无 PTR 易进垃圾箱</td></tr>
+</table></div>
+<p class="hint" style="margin-top:14px">两个解析器结果不同，通常是 Anycast 就近返回或缓存未同步，不等于解析错误。状态码：0 正常，2 SERVFAIL，3 NXDOMAIN（域名不存在），5 REFUSED。</p></section>
+
+</main>
+<footer>IP镜 · SuIP Mirror · <a href="/">IP 检测</a> · <a href="/dns.html">DNS</a> · <a href="/whois.html">WHOIS</a> · <a href="/ping.html">延迟测速</a> · <a href="/ipv6.html">IPv6</a> · <a href="/guide.html">指南</a><br>
+结果来自公开接口与浏览器本地信号，为估算参考，不构成账号可用性保证。</footer>
+<script src="/shared.js"></script>
+<script>
+const {$,esc,jget,tag}=SuIP;
+const TYPES={1:"A",2:"NS",5:"CNAME",6:"SOA",12:"PTR",15:"MX",16:"TXT",28:"AAAA",33:"SRV",43:"DS",48:"DNSKEY",257:"CAA"};
+const STATUS={0:"正常",1:"格式错误",2:"SERVFAIL 服务器失败",3:"NXDOMAIN 域名不存在",4:"未实现",5:"REFUSED 被拒绝"};
+async function doh(resolver,name,type){
+ const url=resolver==="cf"
+  ?"https://cloudflare-dns.com/dns-query?name="+encodeURIComponent(name)+"&type="+type
+  :"https://dns.google/resolve?name="+encodeURIComponent(name)+"&type="+type;
+ return jget(url,9000,{"accept":"application/dns-json"});}
+function table(title,r){
+ if(!r)return `<h3>${esc(title)}</h3><p>${tag("查询失败","bad")}</p>`;
+ const rows=(r.Answer||[]).map(a=>`<tr><td>${esc(TYPES[a.type]||a.type)}</td><td class="mono">${esc(a.data)}</td><td>${esc(a.TTL)}s</td></tr>`).join("");
+ return `<h3>${esc(title)} ${tag("状态 "+r.Status+" · "+(STATUS[r.Status]||""),r.Status===0?"ok":"warn")}
+ ${r.AD?tag("DNSSEC 已验证 AD","ok"):tag("DNSSEC 未验证","warn")}</h3>`+
+ (rows?`<div class="scroll"><table><tr><th>类型</th><th>记录值</th><th>TTL</th></tr>${rows}</table></div>`
+      :`<p class="mut">无该类型记录。</p>`);}
+function clean(v){return v.trim().replace(/^https?:\/\//,"").split("/")[0].replace(/\.$/,"")}
+async function query(name,type){
+ $("msg").textContent="查询中…";$("go").disabled=true;
+ const [cf,gg]=await Promise.allSettled([doh("cf",name,type),doh("gg",name,type)]);
+ const a=cf.status==="fulfilled"?cf.value:null,b=gg.status==="fulfilled"?gg.value:null;
+ const set=r=>new Set((r&&r.Answer||[]).map(x=>x.data));
+ const sa=set(a),sb=set(b);
+ const same=a&&b&&sa.size===sb.size&&[...sa].every(x=>sb.has(x));
+ $("out").innerHTML=(a||b?`<p>${same?tag("两解析器结果一致","ok"):tag("两解析器结果不同（Anycast/缓存属正常）","warn")}</p>`:"")
+  +table("Cloudflare DoH",a)+table("Google DoH",b);
+ $("msg").textContent=a||b?"完成："+name+" "+type:"两解析器均无响应，检查网络后重试";
+ $("go").disabled=false;
+ history.replaceState(null,"","?name="+encodeURIComponent(name)+"&type="+type);}
+$("f").onsubmit=e=>{e.preventDefault();const n=clean($("name").value);
+ if(!n){$("msg").textContent="请输入域名";return}query(n,$("type").value)};
+$("allBtn").onclick=async()=>{const n=clean($("name").value);if(!n){$("msg").textContent="请输入域名";return}
+ $("msg").textContent="查询全部常用记录中…";$("out").innerHTML="";
+ for(const t of ["A","AAAA","CNAME","MX","TXT","NS","SOA","CAA"]){
+  const r=await doh("cf",n,t).catch(()=>null);
+  $("out").innerHTML+=table(n+" · "+t+"（Cloudflare）",r);}
+ $("msg").textContent="完成："+n+" 常用记录";};
+$("presets").innerHTML=["example.com","google.com","cloudflare.com","github.com"].map(d=>
+ `<button class="btn g chipbtn" data-d="${d}">${d}</button>`).join("");
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{$("name").value=b.dataset.d;query(b.dataset.d,$("type").value)});
+$("mf").onsubmit=async e=>{e.preventDefault();const d=clean($("mdomain").value),sel=$("selector").value.trim();
+ if(!d){$("mout").innerHTML=tag("请输入域名","warn");return}
+ $("mout").innerHTML='<p class="mut">体检中…</p>';
+ const jobs=[["MX",doh("cf",d,"MX")],["SPF",doh("cf",d,"TXT")],["DMARC",doh("cf","_dmarc."+d,"TXT")]];
+ if(sel)jobs.push(["DKIM",doh("cf",sel+"._domainkey."+d,"TXT")]);
+ const rs=await Promise.allSettled(jobs.map(j=>j[1]));
+ const find=(i,re)=>{const r=rs[i].status==="fulfilled"?rs[i].value:null;
+  return (r&&r.Answer||[]).map(a=>a.data).filter(x=>!re||re.test(x))};
+ const mx=find(0),spf=find(1,/v=spf1/i),dmarc=find(2,/v=DMARC1/i),dkim=sel?find(3,/v=DKIM1|p=/i):null;
+ const item=(n,vals,fix)=>`<div class="check"><span class="dot ${vals.length?"ok":"bad"}"></span><div>
+  <b>${n}</b> ${vals.length?tag("已配置","ok"):tag("未发现","bad")}
+  <p class="mono">${esc(vals.join("\n")||fix)}</p></div></div>`;
+ $("mout").innerHTML=item("MX 收信",mx,"无 MX 将无法收信")+item("SPF 发信授权",spf,"建议添加 v=spf1 … -all")
+  +item("DMARC 策略",dmarc,"建议添加 _dmarc TXT：v=DMARC1; p=none 起步")
+  +(sel?item("DKIM 签名 ("+sel+")",dkim,"该 selector 未发现 DKIM 记录")
+       :`<p class="mut small">未填 DKIM selector，跳过 DKIM 检查。</p>`);};
+const q=new URLSearchParams(location.search);
+if(q.get("name")){$("name").value=q.get("name");if(q.get("type"))$("type").value=q.get("type");
+ query(clean(q.get("name")),$("type").value)}
+</script>
+</body></html>

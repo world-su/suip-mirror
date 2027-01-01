@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IPv6 检测 · IP镜 SuIP Mirror — 双栈、AAAA 与地址工具</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230071e3'/%3E%3Cstop offset='.55' stop-color='%2364d2ff'/%3E%3Cstop offset='1' stop-color='%23bf5af2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='24' cy='24' r='4.5' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="keywords" content="ipv6检测,ipv6测试,双栈检测,aaaa查询,ipv6地址,ipv6展开,ipv6压缩,链路本地,ula,fe80,全局单播,happy eyeballs,ipv6优先,运营商ipv6,路由器ipv6,ipv6 test,ipv6 checker,dual stack,aaaa lookup,ipv6没有怎么办,光猫ipv6,dhcpv6,slaac,IP查询,IP地址,公网IP,我的IP,IP归属地,IP定位,IPv4,IPv6,ASN,运营商,IP信誉,黑名单,DNS泄露,WebRTC泄露,浏览器指纹,网络诊断,延迟测试,测速,IP工具,SuIP,IP镜,what is my ip,ip lookup,ip checker,network tools,speed test,latency,ping,proxy detection,vpn detection,出口IP,真实IP,隐私检测,风险评分,域名解析,whois,rdap,dns查询,使用指南,网络工具箱,免费工具,在线工具,ip address,public ip,geolocation,timezone,isp lookup,asn lookup,ip reputation,blacklist check,ip段,子网计算,cidr,mac地址,ua查询,屏幕分辨率,时区查询,语言检测,canvas指纹,webgl,硬件检测,网络类型,连接类型,匿名检测,安全检测,欺诈评分,abuse检测,spam检测,邮件黑名单,域名黑名单,ai环境,chatgpt ip,gemini ip,claude ip,流媒体解锁,netflix,youtube地区">
+<link rel="canonical" href="https://ip.world-su.com/ipv6.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="IPv6 检测 · IP镜 SuIP Mirror — 双栈、AAAA 与地址工具">
+<meta property="og:description" content="IPv6 支持检测：纯 v6/双栈多端点交叉验证、就绪评分、域名 AAAA 查询、IPv6 地址展开压缩与类型判断。">
+<meta property="og:url" content="https://ip.world-su.com/ipv6.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IPv6 检测 · IP镜 SuIP Mirror — 双栈、AAAA 与地址工具">
+<meta name="twitter:description" content="IPv6 支持检测：纯 v6/双栈多端点交叉验证、就绪评分、域名 AAAA 查询、IPv6 地址展开压缩与类型判断。">
+<meta name="description" content="IPv6 支持检测：纯 v6/双栈多端点交叉验证、就绪评分、域名 AAAA 查询、IPv6 地址展开压缩与类型判断。">
+<link rel="stylesheet" href="/shared.css">
+</head><body>
+<nav><div class="navin"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset=".55" stop-color="#64d2ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="none" stroke="url(#lg)" stroke-width="5"/><path d="M14 31a13 13 0 0 1 20-14" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="4.5" fill="url(#lg)"/></svg>IP镜 <span class="mut" style="font-weight:500;font-size:14px">SuIP Mirror</span></a><a class="nl" href="/">我的 IP</a><a class="nl" href="/dns.html">DNS 查询</a><a class="nl" href="/whois.html">WHOIS</a><a class="nl" href="/ping.html">全球延迟</a><a class="nl" href="/ipv6.html" aria-current="page">IPv6 检测</a><a class="nl" href="/guide.html">使用指南</a><span class="sp"></span><button class="btn g" id="themeBtn">深色</button></div></nav>
+<main>
+<h1>IPv6 检测</h1><p class="sub">你的网络到底有没有 IPv6，多端点交叉验证。</p>
+
+<section class="card"><h2>你的 IPv6 支持情况</h2>
+<p class="hint">多端点交叉检测：纯 IPv6 端点、双栈端点、Cloudflare trace。任一端点被代理规则改道都可能影响结论，故逐项列明。</p>
+<div class="grid2"><div style="text-align:center">
+<div class="ring" id="ring" style="--p:0"><i><div><b id="score">—</b><span>IPv6 就绪分</span></div></i></div>
+<p class="mut" id="verdict">检测中…</p>
+<p class="row" style="justify-content:center"><button class="btn" id="reBtn">重新检测</button></p></div>
+<div id="checks"></div></div>
+<div class="kv" style="margin-top:10px">
+<div><b>IPv4 出口</b><span id="v4" class="mono">检测中…</span></div>
+<div><b>IPv6 出口</b><span id="v6" class="mono">检测中…</span></div>
+<div><b>双栈优先</b><span id="pref">—</span></div>
+<div><b>Cloudflare 落点</b><span id="colo">—</span></div></div></section>
+
+<section class="card"><h2>域名 AAAA 查询</h2>
+<form class="search" id="af"><input id="adomain" placeholder="域名，如 example.com" autocomplete="off">
+<button class="btn" type="submit">查 AAAA</button></form>
+<div id="aout" style="margin-top:12px"></div></section>
+
+<section class="card"><h2>IPv6 地址工具</h2>
+<p class="hint">展开 / 压缩、类型判断（全局单播、链路本地、ULA、回环、组播、文档保留段）。</p>
+<form class="search" id="tf"><input id="addr" placeholder="如 2001:db8::1 或 fe80::1" autocomplete="off">
+<button class="btn" type="submit">分析</button></form>
+<div id="tout" style="margin-top:12px"></div></section>
+
+<section class="card"><h2>没有 IPv6 怎么办</h2>
+<details><summary>先分清是运营商还是设备问题</summary><p>手机流量与宽带分别测：手机有、宽带没有，多半是路由器未开 IPv6（桥接/光猫拨号设置）；都没有则运营商未下发或套餐不支持。</p></details>
+<details><summary>路由器开启要点</summary><p>WAN 侧选 DHCPv6 / SLAAC 获取前缀，LAN 侧开启 RA 广播与 DHCPv6-PD；改完重启路由器与终端再测。</p></details>
+<details><summary>代理软件的影响</summary><p>很多代理默认只接管 IPv4，IPv6 可能直连泄露或被禁用。需要时在代理里开启 IPv6 支持并让 DNS 返回 AAAA。</p></details>
+<details><summary>没有 IPv6 影响大吗</summary><p>日常上网几乎无感；少数纯 IPv6 服务、直连联机与远程访问会受限。双栈是当前主流形态。</p></details>
+</section>
+
+</main>
+<footer>IP镜 · SuIP Mirror · <a href="/">IP 检测</a> · <a href="/dns.html">DNS</a> · <a href="/whois.html">WHOIS</a> · <a href="/ping.html">延迟测速</a> · <a href="/ipv6.html">IPv6</a> · <a href="/guide.html">指南</a><br>
+结果来自公开接口与浏览器本地信号，为估算参考，不构成账号可用性保证。</footer>
+<script src="/shared.js"></script>
+<script>
+const {$,esc,jget,tag,num}=SuIP;
+async function text(url,ms=9000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch(url,{signal:c.signal,cache:"no-store"});if(!r.ok)throw new Error(r.status);
+  return await r.text()}finally{clearTimeout(t)}}
+function classify(ip){const parts=expand(ip);if(parts)ip=compress(parts);ip=ip.toLowerCase();
+ if(ip==="::1")return"回环地址";if(ip==="::")return"未指定地址";
+ if(ip.startsWith("fe8")||ip.startsWith("fe9")||ip.startsWith("fea")||ip.startsWith("feb"))return"链路本地 fe80::/10";
+ if(ip.startsWith("fc")||ip.startsWith("fd"))return"唯一本地 ULA fc00::/7";
+ if(ip.startsWith("ff"))return"组播 ff00::/8";
+ if(ip.startsWith("2001:db8"))return"文档保留段 2001:db8::/32（不可路由）";
+ if(ip.startsWith("64:ff9b"))return"NAT64 转换地址";
+ return"全局单播（公网可路由）"}
+function expand(ip){let[head,tail]=ip.split("::");
+ let parts;
+ if(tail===undefined)parts=ip.split(":");
+ else{const h=head?head.split(":"):[],t=tail?tail.split(":"):[];
+  parts=[...h,...Array(8-h.length-t.length).fill("0"),...t]}
+ if(parts.length!==8||parts.some(p=>!/^[0-9a-fA-F]{1,4}$/.test(p)))return null;
+ return parts.map(p=>p.toLowerCase().padStart(4,"0"))}
+function compress(parts){const nums=parts.map(p=>parseInt(p,16));
+ let best=[-1,0],cur=[-1,0];
+ nums.forEach((n,i)=>{if(n===0){if(cur[0]<0)cur=[i,1];else cur[1]++;
+   if(cur[1]>best[1])best=[...cur]}else cur=[-1,0]});
+ const hex=nums.map(n=>n.toString(16));
+ if(best[1]<2)return hex.join(":");
+ return hex.slice(0,best[0]).join(":")+"::"+hex.slice(best[0]+best[1]).join(":")}
+async function detect(){
+ $("verdict").textContent="检测中…";
+ const t0=performance.now();
+ const [v4,v6,dual,cf]=await Promise.allSettled([
+  jget("https://api.ipify.org?format=json"),jget("https://api6.ipify.org?format=json"),
+  jget("https://api64.ipify.org?format=json"),text("https://www.cloudflare.com/cdn-cgi/trace")]);
+ const ip4=v4.status==="fulfilled"?v4.value.ip:null;
+ const ip6=v6.status==="fulfilled"&&String(v6.value.ip).includes(":")?v6.value.ip:null;
+ const ipd=dual.status==="fulfilled"?dual.value.ip:null;
+ let colo="—",cfip=null;
+ if(cf.status==="fulfilled"){const m={};cf.value.trim().split("\n").forEach(l=>{
+   const i=l.indexOf("=");m[l.slice(0,i)]=l.slice(i+1)});colo=m.colo||"—";cfip=m.ip}
+ $("v4").textContent=ip4||"未检测到";$("v6").textContent=ip6||"未检测到";
+ $("colo").textContent=colo+(cfip?"（trace IP "+cfip+"）":"");
+ const pref6=ipd&&ipd.includes(":");
+ $("pref").textContent=ipd?(pref6?"双栈端点走了 IPv6":"双栈端点走了 IPv4"):"未知";
+ const items=[
+  ["IPv4 出口",!!ip4,ip4||"无 IPv4（纯 IPv6 环境或端点不可达）"],
+  ["IPv6 出口（纯 v6 端点）",!!ip6,ip6?ip6+" · "+classify(ip6):"纯 IPv6 端点无响应"],
+  ["双栈可达",!!ipd,ipd?("双栈端点返回 "+ipd):"双栈端点无响应"],
+  ["IPv6 优先（Happy Eyeballs）",!!pref6,pref6?"系统优先用 IPv6":"系统优先用 IPv4（不代表没有 v6）"],
+  ["Cloudflare trace",!!cfip,cfip?("出口 "+cfip+"，落点 "+colo):"trace 无响应"]];
+ $("checks").innerHTML=items.map(x=>`<div class="check"><span class="dot ${x[1]?"ok":"warn"}"></span>
+  <div><b>${esc(x[0])}</b> ${x[1]?tag("通过","ok"):tag("未通过","warn")}<p>${esc(x[2])}</p></div></div>`).join("");
+ const score=(ip4?20:0)+(ip6?45:0)+(ipd?15:0)+(pref6?10:0)+(cfip?10:0);
+ num($("score"),score);$("ring").style.setProperty("--p",score);
+ $("ring").style.background="conic-gradient("+(score>=80?"var(--ok)":score>=45?"#f5a623":"var(--bad)")+" "+score+"%,var(--chip) 0)";
+ $("verdict").textContent=ip6?"双栈就绪：IPv6 可用（"+classify(ip6)+"）"
+  :"未检测到 IPv6 出口，见下方排查。检测耗时 "+Math.round(performance.now()-t0)+" ms";}
+$("reBtn").onclick=detect;detect();
+$("af").onsubmit=async e=>{e.preventDefault();
+ const d=$("adomain").value.trim().replace(/^https?:\/\//,"").split("/")[0];if(!d)return;
+ $("aout").innerHTML='<p class="mut">查询中…</p>';
+ try{const r=await jget("https://cloudflare-dns.com/dns-query?name="+encodeURIComponent(d)+"&type=AAAA",
+   9000,{"accept":"application/dns-json"});
+  const ans=(r.Answer||[]).filter(a=>a.type===28);
+  $("aout").innerHTML=ans.length?ans.map(a=>`<p>${tag("AAAA","ok")} <span class="mono">${esc(a.data)}</span>
+   <span class="mut small">TTL ${esc(a.TTL)}s · ${esc(classify(a.data))}</span></p>`).join("")
+   :tag(d+" 无 AAAA 记录（不支持 IPv6 访问）","warn");
+ }catch(err){$("aout").innerHTML=tag("查询失败，稍后重试","bad")}};
+$("tf").onsubmit=e=>{e.preventDefault();const v=$("addr").value.trim();
+ const parts=expand(v);
+ $("tout").innerHTML=parts?`<div class="kv">
+  <div><b>展开形式</b><span class="mono">${parts.join(":")}</span></div>
+  <div><b>压缩形式</b><span class="mono">${compress(parts)}</span></div>
+  <div><b>类型</b>${esc(classify(v))}</div>
+  <div><b>前缀 /64</b><span class="mono">${compress([...parts.slice(0,4),"0","0","0","0"])}/64</span></div></div>`
+  :tag("不是合法的 IPv6 地址（检查冒号与十六进制）","bad")};
+</script>
+</body></html>

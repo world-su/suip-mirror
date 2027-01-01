@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>使用指南 · IP镜 SuIP Mirror — 信誉分解读与自查清单</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230071e3'/%3E%3Cstop offset='.55' stop-color='%2364d2ff'/%3E%3Cstop offset='1' stop-color='%23bf5af2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='24' cy='24' r='4.5' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="keywords" content="ip检测指南,信誉分怎么看,ip泄露修复,webrtc泄露修复,dns泄露,代理ip检测,家宽ip,机房ip区别,ip归属地不对,账号环境检测,ai环境检测,ip工具使用指南,网络诊断指南,自查清单,ip reputation guide,how to check ip,vpn leak fix,IP查询,IP地址,公网IP,我的IP,IP归属地,IP定位,IPv4,IPv6,ASN,运营商,IP信誉,黑名单,DNS泄露,WebRTC泄露,浏览器指纹,网络诊断,延迟测试,测速,IP工具,SuIP,IP镜,what is my ip,ip lookup,ip checker,network tools,speed test,latency,ping,proxy detection,vpn detection,出口IP,真实IP,隐私检测,风险评分,域名解析,whois,rdap,dns查询,ipv6检测,使用指南,网络工具箱,免费工具,在线工具,ip address,public ip,geolocation,timezone,isp lookup,asn lookup,ip reputation,blacklist check,ip段,子网计算,cidr,mac地址,ua查询,屏幕分辨率,时区查询,语言检测,canvas指纹,webgl,硬件检测,网络类型,连接类型,匿名检测,安全检测,欺诈评分,abuse检测,spam检测,邮件黑名单,域名黑名单,ai环境,chatgpt ip,gemini ip,claude ip,流媒体解锁,netflix,youtube地区,tiktok地区,steam地区,mtu,jitter,packet loss">
+<link rel="canonical" href="https://ip.world-su.com/guide.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="使用指南 · IP镜 SuIP Mirror — 信誉分解读与自查清单">
+<meta property="og:description" content="IP镜使用指南：三分钟上手、信誉分解读、泄露修复、数据源与限制说明、账号环境自查清单。">
+<meta property="og:url" content="https://ip.world-su.com/guide.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="使用指南 · IP镜 SuIP Mirror — 信誉分解读与自查清单">
+<meta name="twitter:description" content="IP镜使用指南：三分钟上手、信誉分解读、泄露修复、数据源与限制说明、账号环境自查清单。">
+<meta name="description" content="IP镜使用指南：三分钟上手、信誉分解读、泄露修复、数据源与限制说明、账号环境自查清单。">
+<link rel="stylesheet" href="/shared.css">
+</head><body>
+<nav><div class="navin"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset=".55" stop-color="#64d2ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="none" stroke="url(#lg)" stroke-width="5"/><path d="M14 31a13 13 0 0 1 20-14" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="4.5" fill="url(#lg)"/></svg>IP镜 <span class="mut" style="font-weight:500;font-size:14px">SuIP Mirror</span></a><a class="nl" href="/">我的 IP</a><a class="nl" href="/dns.html">DNS 查询</a><a class="nl" href="/whois.html">WHOIS</a><a class="nl" href="/ping.html">全球延迟</a><a class="nl" href="/ipv6.html">IPv6 检测</a><a class="nl" href="/guide.html" aria-current="page">使用指南</a><span class="sp"></span><button class="btn g" id="themeBtn">深色</button></div></nav>
+<main>
+<h1>使用指南</h1><p class="sub">把每个数字读懂，再决定要不要换出口。</p>
+
+<section class="card"><h2>三分钟上手</h2><div class="grid">
+<div class="tool"><h3>1. 看出口</h3><p class="mut small">首页顶部就是当前公网 IPv4/IPv6、归属地与运营商。开代理前后各测一次，变了才算接管成功。</p><p><a href="/">去首页 →</a></p></div>
+<div class="tool"><h3>2. 看信誉</h3><p class="mut small">信誉分与 10 项检查：黑名单、泄露、时区语言一致性。标红项都有修复建议。</p><p><a href="/#score">看评分 →</a></p></div>
+<div class="tool"><h3>3. 查域名</h3><p class="mut small">DNS 页查记录与邮箱体检；WHOIS 页查注册商、到期与状态。</p><p><a href="/dns.html">DNS →</a> · <a href="/whois.html">WHOIS →</a></p></div>
+<div class="tool"><h3>4. 测速度</h3><p class="mut small">全球延迟横向对比节点，下载/上传单连接估算。抖动比平均更重要。</p><p><a href="/ping.html">测延迟 →</a></p></div>
+</div></section>
+
+<section class="card"><h2>信誉分怎么读</h2>
+<div class="scroll"><table><tr><th>分数</th><th>含义</th><th>建议</th></tr>
+<tr><td>80–100</td><td>干净</td><td>适合重要账号与 AI 服务，保持时区语言一致</td></tr>
+<tr><td>55–79</td><td>可用，有可优化项</td><td>按检查项建议修：换出口、开 TUN 防泄露、调时区</td></tr>
+<tr><td>0–54</td><td>风险较高</td><td>命中黑名单或真实 IP 泄露时，先换出口再登录重要账号</td></tr></table></div>
+<p class="hint" style="margin-top:12px">评分是公开信号的加权估算（黑名单 DNSBL、代理标记、WebRTC/DNS 泄露、时区/语言/指纹），各平台风控权重不同，分数高不保证账号一定可用。</p></section>
+
+<section class="card"><h2>常见问题</h2>
+<details><summary>为什么归属地和我实际城市对不上？</summary><p>IP 定位库按运营商登记与广播信息估算，宽带出口常落在省会或机房城市；代理出口则显示节点所在地。各库不一致时看首页多源对比表。</p></details>
+<details><summary>开了代理，IP 还是没变？</summary><p>常见原因：代理规则走了直连、浏览器用了系统代理之外的设置、IPv6 绕过代理直连。逐项查：首页出口、IPv6 页、WebRTC 检查。</p></details>
+<details><summary>WebRTC 泄露怎么修？</summary><p>让代理以 TUN 模式接管 UDP，或在浏览器关闭 WebRTC。修完回首页看检查项是否转绿。</p></details>
+<details><summary>机房 IP 和家宽 IP 区别？</summary><p>机房 IP 来自云服务商，多人共享、易被标记；家宽/移动 IP 来自运营商住宅段，信誉通常更好。首页连接类型会标注识别结果。</p></details>
+<details><summary>延迟测试为什么比 ping 高？</summary><p>浏览器不能发 ICMP，只能用 fetch 计时，包含 DNS 与 TLS 握手。看相对快慢与抖动即可，不要和命令行 ping 直接比绝对值。</p></details>
+<details><summary>WHOIS 查不到联系邮箱？</summary><p>隐私保护与 GDPR 使多数域名隐藏联系人，属正常现象。可通过注册商转发表单联系域名持有人。</p></details>
+<details><summary>本站会记录我的查询吗？</summary><p>查询经浏览器直连公开接口（ipapi、Cloudflare/Google DoH、RDAP 注册局等），本站服务器只提供静态页面；最近查询只存在你浏览器的 localStorage。</p></details>
+</section>
+
+<section class="card"><h2>数据源与限制</h2>
+<div class="scroll"><table><tr><th>功能</th><th>数据源</th><th>限制</th></tr>
+<tr><td>IP 归属/ASN</td><td>ipapi.co、ipwho.is、Cloudflare trace</td><td>免费额度与限流，定位为城市级估算</td></tr>
+<tr><td>黑名单</td><td>6 个公开 DNSBL 经 DoH</td><td>仅 IPv4；个别名单对公共解析器有限制</td></tr>
+<tr><td>DNS 查询</td><td>Cloudflare / Google DoH</td><td>Anycast 就近返回，非全球传播检测</td></tr>
+<tr><td>WHOIS</td><td>rdap.org → 权威注册局 / IANA 引导</td><td>部分后缀无 RDAP；联系人常被隐藏</td></tr>
+<tr><td>延迟/测速</td><td>浏览器 fetch、Cloudflare 测速端点</td><td>含 TLS 握手；单连接带宽估算</td></tr>
+<tr><td>关联网段</td><td>RIPEstat</td><td>为 ASN 公布网段，非个人历史</td></tr>
+</table></div></section>
+
+<section class="card"><h2>自查清单</h2>
+<p class="hint">勾选状态只存在你的浏览器。</p>
+<div id="list"></div>
+<p class="row" style="margin-top:12px"><button class="btn g" id="resetList">重置清单</button>
+<span class="mut small" id="listMsg"></span></p></section>
+
+</main>
+<footer>IP镜 · SuIP Mirror · <a href="/">IP 检测</a> · <a href="/dns.html">DNS</a> · <a href="/whois.html">WHOIS</a> · <a href="/ping.html">延迟测速</a> · <a href="/ipv6.html">IPv6</a> · <a href="/guide.html">指南</a><br>
+结果来自公开接口与浏览器本地信号，为估算参考，不构成账号可用性保证。</footer>
+<script src="/shared.js"></script>
+<script>
+const {$,esc}=SuIP;
+const ITEMS=["首页出口 IP 与预期一致（代理已接管）","信誉分 ≥ 80，标红项已处理",
+ "WebRTC 无泄露","时区与出口地区一致","浏览器语言与账号地区不冲突",
+ "IPv6 状态符合预期（双栈或已禁用）","常用平台在场景评分中可达","重要账号登录前复测一次"];
+let saved=[];try{saved=JSON.parse(localStorage.suipChecklist||"[]")}catch(e){}
+function render(){$("list").innerHTML=ITEMS.map((t,i)=>
+ `<label class="check" style="cursor:pointer;align-items:center">
+  <input type="checkbox" data-i="${i}" ${saved.includes(i)?"checked":""}
+   style="width:22px;height:22px;flex:none;accent-color:var(--ac)">
+  <span><b style="font-weight:500">${esc(t)}</b></span></label>`).join("");
+ document.querySelectorAll("[data-i]").forEach(c=>c.onchange=()=>{
+  const i=+c.dataset.i;
+  saved=c.checked?[...new Set([...saved,i])]:saved.filter(x=>x!==i);
+  localStorage.suipChecklist=JSON.stringify(saved);msg()});msg()}
+function msg(){$("listMsg").textContent="已完成 "+saved.length+" / "+ITEMS.length}
+$("resetList").onclick=()=>{saved=[];localStorage.removeItem("suipChecklist");render()};
+render();
+</script>
+</body></html>
