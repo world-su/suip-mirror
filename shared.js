@@ -21,7 +21,7 @@ window.SuIP=(()=>{
  /* i18n: one toggle for all pages, exact dictionary + phrase fallback so
     no Chinese UI text is left behind in EN mode. Proper nouns stay. */
  const I18N={
- "网络概览":"Network Overview","重新检测":"Re-check","检测中…":"Checking…","检测中":"Checking",
+ "网络概览":"Network Overview","今日检测数":"Checks today","重新检测":"Re-check","检测中…":"Checking…","检测中":"Checking",
  "国内探测":"Domestic probe","外部探测":"External probe","类型判定中":"Classifying",
  "家庭住宅 IP":"Residential IP","机房 IP":"Hosting IP","类型未判定":"Type unknown","未知":"Unknown",
  "IP 信誉分":"IP reputation","👑 信誉分":"👑 Reputation","👑 满分信誉":"👑 Perfect score",
@@ -316,3 +316,23 @@ window.SuIP=(()=>{
   }else run();});
  return{$ ,esc,num,digits,jget,timed,tag,reduced};
 })();
+
+/* today counter: daily unique visitors (server-side IP hash dedupe) */
+(()=>{const en=()=>{try{return localStorage.suipLang==="en"}catch(e){return false}};
+ const label=()=>en()?"Checks today":"今日检测数";
+ function badge(){const s=document.createElement("span");s.className="todaycount";
+  s.innerHTML='<span class="dot"></span><span class="tclab"></span><b>—</b>';
+  s.querySelector(".tclab").textContent=label();return s}
+ const spots=[];
+ const head=document.querySelector(".headrow");
+ if(head){const b=badge();head.after(b);spots.push(b)}
+ const foot=document.querySelector("footer");
+ if(foot){const b=badge();foot.append(document.createElement("br"),b);spots.push(b)}
+ if(!spots.length)return;
+ fetch("/api/today",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject())
+ .then(d=>{const n=+d.today||0;spots.forEach(s=>{const el=s.querySelector("b");
+   if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=n;return}
+   const t0=performance.now(),dur=900;
+   (function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+     el.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(tick)})(t0)})})
+ .catch(()=>spots.forEach(s=>s.remove()));})();
