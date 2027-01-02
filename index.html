@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="description" content="公网 IPv4/IPv6 双探测、归属地、运营商、ASN、信誉评分、网络连通性延迟、网站分流出口、AI 平台可用性与检测大全一站检测。">
-<link rel="stylesheet" href="/shared.css?v=20270102h">
+<link rel="stylesheet" href="/shared.css?v=20270102i">
 <style>
 :root{--gold:#e8c98a;--gold2:#b98a3e}
 main{max-width:860px;margin:auto;padding:18px 16px 10px}
@@ -141,7 +141,7 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
  <div class="ip"><span id="cnFlag"></span> <span id="cnIp" class="skl">检测中…</span></div>
  <div class="loc" id="cnLoc">—</div>
  <div class="isp" id="cnIsp">—</div>
- <div class="scorebox"><div class="num" id="cnScore">0</div><div class="lab" id="cnScoreLab">👑 信誉分</div></div>
+ <div class="scorebox"><div class="num" id="cnScore">—</div><div class="lab" id="cnScoreLab">👑 信誉分</div></div>
 </section>
 
 <section class="probe plain reveal" style="--d:1" id="cardExt">
@@ -149,7 +149,7 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
  <div class="ip"><span id="extFlag"></span> <span id="extIp" class="skl">检测中…</span></div>
  <div class="loc" id="extLoc">—</div>
  <div class="isp" id="extIsp">—</div>
- <div class="scorebox"><div class="num" id="extScore">0</div><div class="lab">IP 信誉分</div></div>
+ <div class="scorebox"><div class="num" id="extScore">—</div><div class="lab">IP 信誉分</div></div>
 </section>
 <p class="note">信誉分为 IP 类型与 ASN 信号的综合估算，不构成账号可用性保证。双探测分别走国内与国外数据源，分流环境下可能显示两个出口。</p>
 
@@ -204,7 +204,7 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
  <p style="margin:14px 0 4px;font-weight:700">ip.world-su.com</p>
  <p style="margin:0;color:var(--mut);font-size:13.5px">扫码打开 IP镜</p>
 </div></div>
-<script src="/shared.js?v=20270102h"></script>
+<script src="/shared.js?v=20270102i"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -388,8 +388,8 @@ async function runAll(){
  lastExt=ext.status==="fulfilled"?ext.value:null;
  const cnOk=cn.status==="fulfilled"&&cn.value;lastCn=cnOk?cn.value:lastExt;
  if(lastCn&&!cnOk){$("cnType").textContent="国内探测失败 · 显示外部出口"}
- if(lastCn)fill("cn",lastCn);else{$("cnIp").classList.remove("skl");$("cnIp").textContent="检测失败"}
- if(lastExt)fill("ext",lastExt);else{$("extIp").classList.remove("skl");$("extIp").textContent="检测失败"}
+ if(lastCn)fill("cn",lastCn);else{$("cnIp").classList.remove("skl");$("cnIp").textContent="检测失败";$("cnScore").textContent="—"}
+ if(lastExt)fill("ext",lastExt);else{$("extIp").classList.remove("skl");$("extIp").textContent="检测失败";$("extScore").textContent="—"}
  renderSplit();dyMs=null;renderDouyin();
  btn.disabled=false;btn.textContent="重新检测";
  runConn();runAi();}
