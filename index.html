@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="description" content="公网 IPv4/IPv6 双探测、归属地、运营商、ASN、信誉评分、网络连通性延迟、网站分流出口、AI 平台可用性与检测大全一站检测。">
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=20270102b">
 <style>
 :root{--gold:#e8c98a;--gold2:#b98a3e}
 main{max-width:860px;margin:auto;padding:18px 16px calc(104px + env(safe-area-inset-bottom))}
@@ -20,7 +20,7 @@ main{max-width:860px;margin:auto;padding:18px 16px calc(104px + env(safe-area-in
 .logoip{font-size:34px;font-weight:800;letter-spacing:-.04em;color:var(--ac);line-height:1}
 .logoip small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--mut);margin-top:3px}
 .iconrow{display:flex;gap:8px}
-.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);display:grid;place-items:center;transition:transform .18s var(--ease-out),background .2s}
+.iconbtn{width:44px;height:44px;font-size:12.5px;font-weight:600;white-space:nowrap;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);display:grid;place-items:center;transition:transform .18s var(--ease-out),background .2s}
 .iconbtn:active{transform:scale(.94)}
 .iconbtn svg{width:21px;height:21px}
 .headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px}
@@ -33,7 +33,7 @@ main{max-width:860px;margin:auto;padding:18px 16px calc(104px + env(safe-area-in
 .probe{position:relative;overflow:hidden;border-radius:26px;padding:22px 22px 20px;margin:0 0 16px;box-shadow:var(--shadow)}
 .probe .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;position:relative;z-index:2}
 .pill{border-radius:980px;padding:3px 12px;font-size:12.5px;font-weight:600}
-.probe .ip{font-size:clamp(30px,7.4vw,46px);font-weight:800;letter-spacing:-.015em;margin:12px 0 8px;word-break:break-all;font-variant-numeric:tabular-nums;position:relative;z-index:2}
+.probe .ip{font-size:clamp(21px,6.2vw,44px);font-weight:800;letter-spacing:-.02em;margin:12px 0 8px;white-space:nowrap;font-variant-numeric:tabular-nums;position:relative;z-index:2}
 .probe .loc{font-size:16.5px;position:relative;z-index:2}
 .probe .isp{font-size:15px;margin-top:5px;position:relative;z-index:2}
 .scorebox{position:absolute;right:22px;top:50%;transform:translateY(-50%);text-align:center;z-index:2}
@@ -54,7 +54,7 @@ main{max-width:860px;margin:auto;padding:18px 16px calc(104px + env(safe-area-in
 .plain .ip{color:var(--ac)}
 .plain .loc{color:var(--tx)}.plain .isp{color:var(--mut)}
 .plain .scorebox .num{color:var(--ok)}.plain .scorebox .lab{color:var(--ok)}
-@media(max-width:560px){.probe{padding-right:118px}.scorebox{right:14px}.probe .ip{font-size:27px}}
+@media(max-width:560px){.probe{padding:20px 16px 18px}.scorebox{right:12px}.scorebox .num{font-size:52px}.probe .ip{font-size:clamp(19px,5.9vw,27px)}.probe .loc,.probe .isp{max-width:calc(100% - 104px);overflow-wrap:anywhere}.probe .meta{max-width:calc(100% - 104px)}}
 .sec{background:var(--card);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line);border-radius:26px;padding:20px;margin:0 0 16px;box-shadow:var(--shadow)}
 .sechead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .sechead h2{font-size:20px;margin:0}
@@ -200,7 +200,7 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
  <p style="margin:14px 0 4px;font-weight:700">ip.world-su.com</p>
  <p style="margin:0;color:var(--mut);font-size:13.5px">扫码打开 IP镜</p>
 </div></div>
-<script src="/shared.js"></script>
+<script src="/shared.js?v=20270102b"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -279,15 +279,22 @@ function sohuIp(){return new Promise(res=>{
   try{res(window.returnCitySN&&returnCitySN.cip||null)}catch(e){res(null)}};
  s.onerror=()=>{clearTimeout(to);s.remove();res(null)};
  document.head.appendChild(s);});}
+function pubIp(ip){if(!ip||!/^\d+\.\d+\.\d+\.\d+$/.test(ip))return null;
+ const[a,b]=ip.split(".").map(Number);
+ if(a===127||a===10||a===0||(a===172&&b>=16&&b<=31)||(a===192&&b===168)||(a===169&&b===254)||a>=224)return null;
+ return ip}
+async function textIp(url){try{const r=await fetch(url,{cache:"no-store"});
+ const t=await r.text(),m=t.match(/\d+\.\d+\.\d+\.\d+/);return pubIp(m&&m[0])}catch(e){return null}}
 async function domesticProbe(){
- let ip=await sohuIp();
- if(!ip){try{const r=await fetch("https://myip.ipip.net",{cache:"no-store"});
-   const t=await r.text(),m=t.match(/\d+\.\d+\.\d+\.\d+/);ip=m&&m[0]}catch(e){}}
+ let ip=pubIp(await sohuIp());
+ if(!ip)ip=await textIp("https://myip.ipip.net");
+ if(!ip)ip=await textIp("https://ip.3322.net");
+ if(!ip)ip=await textIp("https://ddns.oray.com/checkip");
  if(!ip)return null;
  return enrich(ip);}
 async function externalProbe(){
  try{const v4=await jget("https://api.ipify.org?format=json");
-  if(v4&&v4.ip)return enrich(v4.ip)}catch(e){}
+  if(v4&&pubIp(v4.ip))return enrich(v4.ip)}catch(e){}
  const d=await jget("https://ipapi.co/json/");
  return{ip:d.ip,country:d.country_name,cc:d.country_code,region:d.region,city:d.city,
   org:(d.org||"").replace(/^AS\d+\s*/,""),asn:d.asn||""};}
@@ -383,7 +390,8 @@ async function runAll(){
  const btn=$("reBtn");btn.disabled=true;btn.textContent=lang==="en"?"Checking…":"检测中…";
  const [cn,ext]=await Promise.allSettled([domesticProbe(),externalProbe()]);
  lastExt=ext.status==="fulfilled"?ext.value:null;
- lastCn=cn.status==="fulfilled"&&cn.value?cn.value:lastExt;
+ const cnOk=cn.status==="fulfilled"&&cn.value;lastCn=cnOk?cn.value:lastExt;
+ if(lastCn&&!cnOk){$("cnType").textContent="国内探测失败 · 显示外部出口"}
  if(lastCn)fill("cn",lastCn);else{$("cnIp").textContent="检测失败"}
  if(lastExt)fill("ext",lastExt);else{$("extIp").textContent="检测失败"}
  renderSplit();dyMs=null;renderDouyin();

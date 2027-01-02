@@ -122,3 +122,37 @@ html.anim .card.in{opacity:1;transform:none;transition:opacity .55s var(--ease-o
  html.anim .card{opacity:1;transform:none}
  .nf-digit{animation:none}
 }
+
+/* === 全站一致性 (2027-01-02): 底部导航/卡片/IP不换行/双端 === */
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.card{border-radius:26px}
+.tool{border-radius:18px}
+.ipbig{white-space:nowrap;word-break:normal;font-size:clamp(20px,5.6vw,40px)}
+#myip{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kv b{overflow-wrap:anywhere}
+nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:2px;width:min(430px,calc(100vw - 20px));height:64px;padding:6px;border-radius:30px;background:color-mix(in srgb,var(--card-solid) 78%,transparent);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--line);box-shadow:0 14px 44px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.4)}
+.tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:23px;color:var(--mut);font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap;transition:transform .18s var(--ease-out),background .2s,color .2s}
+.tabbar a span{white-space:nowrap}
+.tabbar a svg{width:21px;height:21px;flex:none}
+.tabbar a.on{background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+.tabbar a:active{transform:scale(.93)}
+.logo .logoip2{font-size:24px;font-weight:800;letter-spacing:-.04em;color:var(--ac);line-height:1}
+@media(max-width:640px){
+ main{padding:20px 14px 48px}
+ h1{font-size:clamp(27px,7.6vw,34px)}
+ .sub{font-size:15.5px}
+ .card{padding:18px 16px;border-radius:22px}
+ .kv{grid-template-columns:1fr 1fr;gap:0 16px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .tool{padding:14px}
+ .navin{padding:6px 12px}
+ .navin a.nl{padding:9px 8px;font-size:13.5px}
+}
+@media(max-width:380px){
+ nav.tabbar{width:calc(100vw - 14px);height:60px}
+ .tabbar a{font-size:11.5px}.tabbar a svg{width:20px;height:20px}
+ .grid{grid-template-columns:1fr}
+ .kv{grid-template-columns:1fr}
+}
+@media(min-width:900px){main{padding-top:34px}}
+img,svg,video,canvas{max-width:100%}
