@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="description" content="公网 IPv4/IPv6 双探测、归属地、运营商、ASN、信誉评分、网络连通性延迟、网站分流出口、AI 平台可用性与检测大全一站检测。">
-<link rel="stylesheet" href="/shared.css?v=20270102j">
+<link rel="stylesheet" href="/shared.css?v=20270102k">
 <style>
 :root{--gold:#e8c98a;--gold2:#b98a3e}
 main{max-width:860px;margin:auto;padding:18px 16px 10px}
@@ -120,6 +120,27 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
 .dy .dynote{font-size:12.5px;color:#aeaeb2;line-height:1.7;margin:12px 0 0;position:relative;z-index:2}
 @media(max-width:560px){.dy{padding:18px 104px 18px 16px}.dy .dyloc{font-size:24px;overflow-wrap:anywhere}.dy .dyip{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.dy::after{animation:none}}
+
+/* purity + share image */
+.pure{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ringwrap{position:relative;width:132px;height:132px;flex:none;margin:auto}
+.ringwrap svg{transform:rotate(-90deg)}
+.ringbg{fill:none;stroke:var(--chip);stroke-width:11}
+.ringfg{fill:none;stroke:url(#ringGrad);stroke-width:11;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.3s var(--ease-out)}
+.ringnum{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringnum .n{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.ringnum .l{font-size:12px;color:var(--mut);font-weight:600;margin-top:3px}
+.pureinfo{flex:1;min-width:min(260px,100%)}
+.puregrade{font-size:21px;font-weight:800;margin:0 0 4px}
+.puresub{color:var(--mut);font-size:13.5px;line-height:1.6;margin:0 0 12px}
+.risktags{display:flex;gap:8px;flex-wrap:wrap}
+.rtag{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:980px;background:var(--chip);color:var(--tx)}
+.rtag.ok{color:var(--ok)}.rtag.warn{color:var(--warn)}.rtag.bad{color:var(--bad)}
+.sharebtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sharebtns .btn{flex:1;min-width:140px}
+#shareModal .box{max-width:min(430px,92vw);max-height:92vh;overflow:auto}
+#shareImg{width:100%;border-radius:18px;display:block}
+@media(prefers-reduced-motion:reduce){.ringfg{transition:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.gold::after{animation:none}.dots i.on{animation:none}}
 </style></head><body>
 <main id="top">
@@ -152,6 +173,28 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
  <div class="scorebox"><div class="num" id="extScore">—</div><div class="lab">IP 信誉分</div></div>
 </section>
 <p class="note">信誉分为 IP 类型与 ASN 信号的综合估算，不构成账号可用性保证。双探测分别走国内与国外数据源，分流环境下可能显示两个出口。</p>
+
+
+<section class="sec reveal" style="--d:2" id="purity">
+ <div class="sechead"><h2>IP 纯净度</h2><span class="cnt" style="color:var(--mut);font-size:13px">外部出口评估</span></div>
+ <div class="pure">
+  <div class="ringwrap">
+   <svg width="132" height="132" viewBox="0 0 132 132"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64d2ff"/><stop offset=".55" stop-color="#30d158"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs>
+   <circle class="ringbg" cx="66" cy="66" r="54"/><circle class="ringfg" id="ringFg" cx="66" cy="66" r="54"/></svg>
+   <div class="ringnum"><div class="n" id="pureScore">—</div><div class="l">纯净度</div></div>
+  </div>
+  <div class="pureinfo">
+   <p class="puregrade" id="pureGrade">检测中…</p>
+   <p class="puresub" id="pureSub">综合信誉、机房/住宅、代理/VPN/Tor 信号与黑名单实查估算。</p>
+   <div class="risktags" id="riskTags"></div>
+  </div>
+ </div>
+ <div class="sharebtns">
+  <button class="btn" id="shareBtn" type="button">一键生图</button>
+  <button class="btn g" id="shareDlBtn" type="button">下载分享图</button>
+ </div>
+ <p class="note" style="margin:12px 0 0">纯净度为公开信号综合估算：代理/VPN/Tor 来自 ipwho.is 安全信号，黑名单为 Spamhaus ZEN 实时查询；不构成账号可用性保证。</p>
+</section>
 
 <section class="sec reveal" style="--d:2">
  <div class="sechead"><h2>网络连通性</h2><a href="/speed.html"><span>查看更多</span> ›</a></div>
@@ -204,12 +247,21 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
  <p style="margin:14px 0 4px;font-weight:700">ip.world-su.com</p>
  <p style="margin:0;color:var(--mut);font-size:13.5px">扫码打开 IP镜</p>
 </div></div>
-<script src="/shared.js?v=20270102j"></script>
+
+<div class="modal" id="shareModal" role="dialog" aria-label="分享图"><div class="box">
+ <img id="shareImg" alt="IP检测分享图">
+ <div class="sharebtns">
+  <button class="btn" id="shareSave" type="button">下载 PNG</button>
+  <button class="btn g" id="shareCopy" type="button">复制图片</button>
+ </div>
+ <p style="margin:12px 0 0;color:var(--mut);font-size:13px" id="shareTip">长按图片也可保存</p>
+</div></div>
+<script src="/shared.js?v=20270102k"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let hidden=false,lastCn=null,lastExt=null,dyMs=null;
+let hidden=false,lastCn=null,lastExt=null,dyMs=null,connMs={},aiMs={},pure=null,extra={};
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});
@@ -334,7 +386,7 @@ async function timed(url,ms){const t0=performance.now(),c=new AbortController(),
 async function runConn(){
  await Promise.all(CONN.map(async(c,i)=>{
   const ms=await timed(c[1]),el=$("ms"+i),dots=$("dots"+i).children;
-  if(c[0]==="字节跳动"){dyMs=ms;renderDouyin()}
+  connMs[c[0]]=ms;if(c[0]==="字节跳动"){dyMs=ms;renderDouyin()}
   if(ms==null){el.textContent="超时";el.className="ms bad";
    [...dots].forEach((d,j)=>{d.className="on bad";d.style.setProperty("--i",j)});return}
   el.textContent=ms+"ms";
@@ -366,8 +418,8 @@ $("aiGrid").innerHTML=AI.map((a,i)=>
 async function runAi(){
  await Promise.all(AI.map(async(a,i)=>{
   const ms=await timed(a[1],9000),el=$("ai"+i);
-  if(ms==null){el.textContent="不可达";el.className="st bad"}
-  else{el.textContent="可达 · "+ms+"ms";el.className="st ok"}}));}
+  if(ms==null){aiMs[a[0]]=null;el.textContent="不可达";el.className="st bad"}
+  else{aiMs[a[0]]=ms;el.textContent="可达 · "+ms+"ms";el.className="st ok"}}));}
 
 /* gold card particles */
 (function(){if(reduced)return;const cv=$("particles"),ctx=cv.getContext("2d");
@@ -390,10 +442,174 @@ async function runAll(){
  if(lastCn&&!cnOk){$("cnType").textContent="国内探测失败 · 显示外部出口"}
  if(lastCn)fill("cn",lastCn);else{$("cnIp").classList.remove("skl");$("cnIp").textContent="检测失败";$("cnScore").textContent="—"}
  if(lastExt)fill("ext",lastExt);else{$("extIp").classList.remove("skl");$("extIp").textContent="检测失败";$("extScore").textContent="—"}
- renderSplit();dyMs=null;renderDouyin();
+ renderSplit();dyMs=null;renderDouyin();renderPurity();
  btn.disabled=false;btn.textContent="重新检测";
  runConn();runAi();}
 $("reBtn").addEventListener("click",runAll);
+
+/* IP purity: type + ipwho security signals + Spamhaus ZEN blacklist (DoH) */
+const VPNKW=/vpn|proxy|tor|exit node|anonymous/i;
+async function blacklist(ip){
+ try{const rev=ip.split(".").reverse().join(".");
+  const r=await fetch("https://cloudflare-dns.com/dns-query?name="+rev+".zen.spamhaus.org&type=A",
+   {headers:{accept:"application/dns-json"}});
+  const d=await r.json();
+  return !!(d.Answer&&d.Answer.some(a=>/^127\.0\.0\./.test(a.data||"")));}catch(e){return null}}
+async function renderPurity(){
+ const d=lastExt||lastCn;if(!d)return;
+ const c=classify(d);
+ let sec=null;try{const w=await jget("https://ipwho.is/"+d.ip);sec=w.security||null}catch(e){}
+ const bl=await blacklist(d.ip);
+ let score=c.kind==="isp"?96:c.kind==="hosting"?74:82;
+ const tags=[];
+ tags.push([c.label,c.kind==="isp"?"ok":c.kind==="hosting"?"warn":""]);
+ if(sec){
+  if(sec.tor){score-=38;tags.push(["Tor 出口","bad"])}else tags.push(["非 Tor","ok"]);
+  if(sec.proxy){score-=20;tags.push(["代理信号","bad"])}
+  if(sec.vpn){score-=16;tags.push(["VPN 信号","warn"])}
+  if(!sec.proxy&&!sec.vpn)tags.push(["无代理/VPN 信号","ok"]);
+ }else if(VPNKW.test((d.org||"")+" "+(d.isp||""))){score-=16;tags.push(["疑似代理/VPN","warn"])}
+ else tags.push(["代理信号未知",""]);
+ if(bl===true){score-=28;tags.push(["黑名单命中","bad"])}
+ else if(bl===false)tags.push(["黑名单未命中","ok"]);
+ else tags.push(["黑名单未查到",""]);
+ if(c.kind==="hosting")score-=4;
+ score=Math.max(5,Math.min(99,Math.round(score)));
+ const grade=score>=90?"极纯净":score>=75?"纯净":score>=55?"一般":score>=35?"有风险":"高风险";
+ pure={score,grade,tags:tags.map(t=>t[0]),ip:d.ip,sec,bl,kind:c.kind,label:c.label};collectExtra(d);
+ countNum($("pureScore"),score);
+ $("ringFg").style.strokeDashoffset=(339.3*(1-score/100)).toFixed(1);
+ $("pureGrade").textContent=grade+" · "+score+" 分";
+ $("pureSub").textContent=flag(d.cc)+" "+mask(d.ip)+" · "+([d.country,d.region,d.city].filter(Boolean).join(" · ")||"—")
+  +" · "+([d.org,d.asn].filter(Boolean).join(" · ")||"运营商未知");
+ $("riskTags").innerHTML=tags.map(t=>'<span class="rtag '+t[1]+'">'+t[0]+"</span>").join("");}
+
+
+/* extra signals for share image: IPv6 + WebRTC srflx */
+async function collectExtra(d){
+ try{const v6=await jget("https://api64.ipify.org?format=json",6000);
+  extra.ipv6=v6&&v6.ip&&v6.ip.includes(":")?v6.ip:null}catch(e){extra.ipv6=null}
+ extra.webrtc=await new Promise(res=>{
+  try{const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+   const ips=new Set();const to=setTimeout(()=>{pc.close();res([...ips])},3500);
+   pc.onicecandidate=e=>{if(!e.candidate)return;
+    const m=e.candidate.candidate.match(/(\d+\.\d+\.\d+\.\d+)/);
+    if(m&&pubIp(m[1]))ips.add(m[1])};
+   pc.createDataChannel("x");pc.createOffer().then(o=>pc.setLocalDescription(o));
+  }catch(e){res([])}});
+ extra.dnsLeak=(lastCn&&lastExt&&lastCn.ip!==lastExt.ip)?"分流双出口（推断）":"未见明显泄露（推断）";
+ extra.rtcLeak=extra.webrtc.length?(extra.webrtc.includes(d.ip)?"与出口一致":"与出口不一致"):"未获取到公网候选";}
+
+/* one-tap share image (Canvas 1080x1350) */
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
+ x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function ytRec(){const n=document.querySelector(".ytnote");
+ const m=n&&n.textContent.match(/推荐最高流畅画质：([^。]+)/);
+ const bw=document.querySelector(".ytbw .n");
+ return{bw:bw?bw.textContent:"—",rec:m?m[1]:"未测速"}}
+async function drawShare(){
+ const W=1080,H=2060,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const x=cv.getContext("2d"),F="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+ const g=x.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,"#0b1026");g.addColorStop(.5,"#101a3a");g.addColorStop(1,"#1c0f2e");
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ const glow=(cx,cy,r,col)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);
+  rg.addColorStop(0,col);rg.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=rg;
+  x.fillRect(cx-r,cy-r,r*2,r*2)};
+ glow(140,110,540,"rgba(100,210,255,.34)");glow(990,420,580,"rgba(191,90,242,.28)");
+ glow(200,1780,640,"rgba(48,209,88,.20)");glow(1020,1500,520,"rgba(255,159,10,.16)");
+ const T=(t,px,py,size,w,col,align)=>{x.fillStyle=col||"#fff";
+  x.font=(w||600)+" "+size+"px "+F;x.textAlign=align||"left";x.fillText(t,px,py);x.textAlign="left";};
+ const panel=(y,h)=>{rr(x,56,y,W-112,h,34);x.fillStyle="rgba(255,255,255,.07)";x.fill();
+  x.strokeStyle="rgba(255,255,255,.15)";x.lineWidth=2;x.stroke();};
+ const secT=(t,y)=>T(t,92,y,30,700,"rgba(255,255,255,.55)");
+ T("IP镜 · SuIP Mirror",60,98,52,800);
+ T("IP 纯净度检测报告",60,148,30,500,"rgba(255,255,255,.62)");
+ T(new Date().toLocaleString("zh-CN",{hour12:false}),W-60,148,28,500,"rgba(255,255,255,.5)","right");
+ /* purity */
+ panel(184,330);
+ const sc=pure?pure.score:0,cx=238,cy=349,R=116;
+ x.lineWidth=24;x.strokeStyle="rgba(255,255,255,.13)";
+ x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+ const rg2=x.createLinearGradient(cx-R,cy-R,cx+R,cy+R);
+ rg2.addColorStop(0,"#64d2ff");rg2.addColorStop(.55,"#30d158");rg2.addColorStop(1,"#bf5af2");
+ x.strokeStyle=rg2;x.lineCap="round";
+ x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*sc/100);x.stroke();
+ T(pure?String(sc):"—",cx,cy+20,92,800,"#fff","center");
+ T("纯净度",cx,cy+66,28,600,"rgba(255,255,255,.65)","center");
+ T(pure?pure.grade:"检测中",430,292,56,800);
+ T(pure?("综合评分 "+sc+" / 100"):"",430,342,30,500,"rgba(255,255,255,.72)");
+ (pure?pure.tags:[]).slice(0,4).forEach((t,i)=>{
+  const tx=430+(i%2)*292,ty=376+Math.floor(i/2)*62;
+  rr(x,tx,ty,272,46,23);x.fillStyle="rgba(255,255,255,.10)";x.fill();
+  T(t,tx+136,ty+32,25,700,"rgba(255,255,255,.92)","center");});
+ /* dual probe */
+ const card=(y,title,d)=>{
+  panel(y,238);secT(title,y+52);
+  if(!d){T("检测失败",92,y+140,44,700);return}
+  const c=classify(d);
+  T(mask(d.ip),92,y+126,54,800);
+  T([d.country,d.region,d.city].filter(Boolean).join(" · ")||"—",92,y+176,30,500,"rgba(255,255,255,.78)");
+  T([d.org,d.asn].filter(Boolean).join(" · ")||"运营商未知",92,y+218,28,500,"rgba(255,255,255,.58)");
+  T(c.score==null?"—":String(c.score),W-92,y+118,62,800,"#30d158","right");
+  T(c.label+" · 信誉分",W-92,y+164,26,600,"rgba(255,255,255,.6)","right");};
+ card(542,"国内探测 · IPv4",lastCn);
+ card(806,"外部探测 · IPv4",lastExt);
+ /* network & security */
+ panel(1070,252);secT("网络与安全",1122);
+ const sec=pure&&pure.sec;
+ const kv=(k,v,px,py)=>{T(k,px,py,27,500,"rgba(255,255,255,.55)");
+  T(v,px,py+42,30,700,"rgba(255,255,255,.95)");};
+ kv("IPv6",extra.ipv6?mask(extra.ipv6):"未检测到",92,1176);
+ kv("代理 / VPN",sec?(sec.proxy?"代理信号":sec.vpn?"VPN 信号":"无信号"):"未知",560,1176);
+ kv("Tor",sec?(sec.tor?"Tor 出口":"非 Tor"):"未知",92,1272);
+ kv("黑名单",pure?(pure.bl===true?"Spamhaus 命中":pure.bl===false?"未命中":"未查到"):"未知",560,1272);
+ /* leak */
+ panel(1348,196);secT("泄露检测（推断）",1400);
+ kv("DNS 泄露",extra.dnsLeak||"检测中",92,1454);
+ kv("WebRTC",extra.rtcLeak||"检测中",560,1454);
+ /* connectivity + platforms */
+ panel(1570,238);secT("连通性延迟",1622);
+ CONN.forEach((c,i)=>{const px=92+(i%3)*322,py=1678+Math.floor(i/3)*66;
+  T(c[0],px,py,29,600,"rgba(255,255,255,.75)");
+  T(connMs[c[0]]!=null?connMs[c[0]]+"ms":"超时",px+196,py,29,800,
+   connMs[c[0]]!=null&&connMs[c[0]]<550?"#30d158":"#ff9f0a");});
+ /* footer: douyin / youtube / ai / qr */
+ const yt=ytRec();
+ const dy=lastCn?(lastCn.city||lastCn.region||lastCn.country||"—"):"—";
+ const aiOk=AI.filter(a=>aiMs[a[0]]!=null).map(a=>a[0]);
+ T("抖音大概率显示："+dy,60,1862,31,700,"rgba(255,255,255,.92)");
+ T("YouTube 推荐："+yt.rec+" · 带宽约 "+yt.bw+" Mbps",60,1912,30,600,"rgba(255,255,255,.8)");
+ T("AI 可达："+(aiOk.length?aiOk.join(" / "):"检测中"),60,1958,28,500,"rgba(255,255,255,.62)");
+ T("ip.world-su.com",60,2004,28,700,"#64d2ff");
+ try{const img=new Image();img.crossOrigin="anonymous";
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;
+   img.src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data="+
+    encodeURIComponent("https://ip.world-su.com/")});
+  rr(x,W-216,1840,160,160,20);x.fillStyle="#fff";x.fill();
+  x.drawImage(img,W-208,1848,144,144);}catch(e){}
+ return cv;}
+let shareBlob=null;
+async function makeShare(openModal){
+ const btn=$("shareBtn");btn.disabled=true;btn.textContent="生图中…";
+ try{const cv=await drawShare();
+  shareBlob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  if(openModal){$("shareImg").src=URL.createObjectURL(shareBlob);
+   $("shareModal").classList.add("open");}
+ }finally{btn.disabled=false;btn.textContent="一键生图"}
+ return shareBlob;}
+function saveShare(){if(!shareBlob)return;
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(shareBlob);a.download="suip-purity.png";a.click();}
+$("shareBtn").addEventListener("click",()=>makeShare(true));
+$("shareDlBtn").addEventListener("click",async()=>{await makeShare(false);saveShare()});
+$("shareSave").addEventListener("click",saveShare);
+$("shareCopy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.write([new ClipboardItem({"image/png":shareBlob})]);
+  $("shareTip").textContent="已复制，去粘贴分享吧";}
+ catch(e){$("shareTip").textContent="复制不支持，长按图片保存";}});
+$("shareModal").addEventListener("click",e=>{if(e.target.id==="shareModal")e.target.classList.remove("open")});
+
 renderSplit();runAll();
 </script>
 </body></html>

@@ -21,6 +21,15 @@ window.SuIP=(()=>{
  /* i18n: one toggle for all pages, exact dictionary + phrase fallback so
     no Chinese UI text is left behind in EN mode. Proper nouns stay. */
  const I18N={
+ "IP 纯净度":"IP purity","纯净度":"Purity","外部出口评估":"External exit","一键生图":"Create image",
+ "下载分享图":"Download image","下载 PNG":"Download PNG","复制图片":"Copy image","长按图片也可保存":"Long-press image to save",
+ "极纯净":"Very pure","有风险":"Risky","高风险":"High risk","一般":"Fair",
+ "非 Tor":"Not Tor","Tor 出口":"Tor exit","代理信号":"Proxy signal","VPN 信号":"VPN signal",
+ "无代理/VPN 信号":"No proxy/VPN signal","代理信号未知":"Proxy unknown","疑似代理/VPN":"Possible proxy/VPN",
+ "黑名单命中":"Blacklisted","黑名单未命中":"Not blacklisted","黑名单未查到":"Blacklist n/a",
+ "综合信誉、机房/住宅、代理/VPN/Tor 信号与黑名单实查估算。":"Reputation, hosting/residential, proxy/VPN/Tor signals and blacklist check.",
+ "纯净度为公开信号综合估算：代理/VPN/Tor 来自 ipwho.is 安全信号，黑名单为 Spamhaus ZEN 实时查询；不构成账号可用性保证。":"Purity is an estimate from public signals (ipwho.is security + Spamhaus ZEN). Not an account guarantee.",
+ "生图中…":"Rendering…","已复制，去粘贴分享吧":"Copied","复制不支持，长按图片保存":"Copy unsupported, long-press to save",
  "网络概览":"Network Overview","今日检测数":"Checks today","重新检测":"Re-check","检测中…":"Checking…","检测中":"Checking",
  "国内探测":"Domestic probe","外部探测":"External probe","类型判定中":"Classifying",
  "家庭住宅 IP":"Residential IP","机房 IP":"Hosting IP","类型未判定":"Type unknown","未知":"Unknown",
