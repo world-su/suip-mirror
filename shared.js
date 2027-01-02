@@ -75,32 +75,61 @@ window.SuIP=(()=>{
   if(r>=1)return[Math.round(68+20*(r-1)/.5),"偶尔缓冲","var(--warn)"];
   if(r>=.55)return[Math.round(38+30*(r-.55)/.45),"卡顿","var(--bad)"];
   return[Math.max(5,Math.round(38*r/.55)),"看不了","var(--bad)"];}
- async function dlSample(url,maxMs,maxBytes){
-  const c=new AbortController();let bytes=0;const t0=performance.now();
-  const timer=setTimeout(()=>c.abort(),maxMs);
-  try{const r=await fetch(url,{cache:"no-store",signal:c.signal});
+ /* Accurate bandwidth: warm-up discarded, parallel connections, adaptive
+    segment sizes, repeated rounds, outlier rejection, median of kept. */
+ const YT_EPS=[
+  {name:"Cloudflare",url:n=>"https://speed.cloudflare.com/__down?bytes="+n+"&r="+Math.random()},
+  {name:"Cachefly",url:()=>"https://cachefly.cachefly.net/100mb.test?r="+Math.random()}];
+ const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;
+  return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+ async function dlAgg(ep,conns,target,maxMs){
+  /* Aggregate bytes across parallel connections; counting starts only after
+     warm-up bytes arrive, so TCP slow-start / first-byte latency is excluded. */
+  const ctrls=[],warm=Math.min(512000,target*.15);
+  let bytes=0,startT=null,startBytes=0,endT=null,finished=false;
+  const finish=()=>{if(finished)return;finished=true;endT=performance.now();
+   ctrls.forEach(c=>{try{c.abort()}catch(e){}});};
+  const timer=setTimeout(finish,maxMs);
+  const one=async()=>{const c=new AbortController();ctrls.push(c);
+   const r=await fetch(ep.url(Math.ceil(target/conns)+600000),
+    {cache:"no-store",signal:c.signal});
    if(!r.ok||!r.body)throw new Error("HTTP "+r.status);
    const rd=r.body.getReader();
    for(;;){const{done,value}=await rd.read();if(done)break;
     bytes+=value.length;
-    if(bytes>=maxBytes||performance.now()-t0>=maxMs){try{await rd.cancel()}catch(e){}break}}
-  }catch(e){if(!bytes)throw e}
-  finally{clearTimeout(timer)}
-  const sec=(performance.now()-t0)/1000;
-  if(bytes<150000||sec<.15)throw new Error("sample too small");
-  return bytes*8/sec/1e6; /* Mbps */}
+    if(startT==null&&bytes>=warm){startT=performance.now();startBytes=bytes}
+    if(bytes>=target){finish();break}}};
+  const rs=await Promise.allSettled(Array.from({length:conns},one));
+  clearTimeout(timer);if(endT==null)endT=performance.now();
+  if(startT==null)throw (rs.find(r=>r.status==="rejected")||{}).reason||new Error("no data");
+  const counted=bytes-startBytes,sec=(endT-startT)/1000;
+  if(counted<500000||sec<.3)throw new Error("sample too small");
+  return counted*8/sec/1e6; /* Mbps, steady-state window only */}
  async function measureBw(onProg){
-  const eps=["https://speed.cloudflare.com/__down?bytes=25000000",
-             "https://cachefly.cachefly.net/10mb.test"];
-  let best=null;
-  for(const ep of eps){
-   try{onProg&&onProg("测速中…");
-    let mbps=await dlSample(ep,3500,4000000); /* warm-up segment */
-    if(mbps>8){const m2=await dlSample(ep,4500,16000000);mbps=Math.max(mbps,m2)}
-    best=mbps;break;
-   }catch(e){/* try next endpoint */}}
-  if(best==null)throw new Error("all endpoints failed");
-  return best;}
+  for(const ep of YT_EPS){
+   const samples=[];
+   try{
+    onProg&&onProg("预热中…");
+    await dlAgg(ep,2,1000000,5000); /* 1MB warm-up, discarded */
+    for(const size of[4000000,10000000,25000000]){
+     /* adaptive: cap each round at ~2.5s worth of the current estimate */
+     const est=samples.length?median(samples):0;
+     const target=est?Math.min(size,Math.max(2000000,est*1e6/8*2.5)):size;
+     onProg&&onProg("测速中 "+(samples.length+1)+"/3…");
+     samples.push(await dlAgg(ep,4,target,6500));}
+    /* unstable link: extra rounds until spread settles (max 5) */
+    while(samples.length<5&&Math.max(...samples)/Math.min(...samples)>1.6){
+     const est=median(samples);
+     onProg&&onProg("波动大，加测 "+(samples.length+1)+"…");
+     samples.push(await dlAgg(ep,4,
+      Math.min(10000000,Math.max(2000000,est*1e6/8*2.5)),6500));}
+   }catch(e){if(samples.length<2)continue; /* else use what we have */}
+   const med0=median(samples);
+   let kept=samples.filter(v=>Math.abs(v-med0)/med0<=.4); /* drop outliers */
+   if(kept.length<2)kept=samples;
+   return{mbps:median(kept),n:samples.length,kept:kept.length,
+    lo:Math.min(...kept),hi:Math.max(...kept),ep:ep.name};}
+  throw new Error("all endpoints failed");}
  document.querySelectorAll("[data-yt]").forEach(card=>{
   const bwEl=card.querySelector(".ytbw .n"),rowsEl=card.querySelector(".ytrows"),
         btn=card.querySelector(".ytbtn"),note=card.querySelector(".ytnote");
@@ -109,7 +138,7 @@ window.SuIP=(()=>{
    `<span class="ytbar"><i></i></span><span class="ytv" style="color:var(--mut)">待测</span></div>`).join("");
   let running=false;
   async function run(){if(running)return;running=true;btn.disabled=true;btn.textContent="测速中…";
-   try{const mbps=await measureBw();
+   try{const res=await measureBw(m=>{btn.textContent=m}),mbps=res.mbps;
     num(bwEl,mbps,{dec:mbps<10?1:0,dur:900});
     [...rowsEl.children].forEach((row,i)=>{
      const[score,label,color]=ytVerdict(mbps/YT_Q[i][1]);
@@ -118,7 +147,10 @@ window.SuIP=(()=>{
      requestAnimationFrame(()=>setTimeout(()=>{bar.style.width=score+"%"},i*55));
      v.textContent=score+"分 · "+label;v.style.color=color;});
     const top=[...YT_Q].reverse().find(([,need])=>mbps/need>=1.5);
-    note.textContent="估算带宽约 "+mbps.toFixed(1)+" Mbps（分段下载实测，非 YouTube 官方数据）。"
+    note.textContent="稳定带宽约 "+mbps.toFixed(1)+" Mbps（预热后测 "+res.n+" 次"
+     +(res.kept<res.n?"，剔除异常值后 "+res.kept+" 次":"")
+     +"取中位数，波动 "+res.lo.toFixed(1)+"–"+res.hi.toFixed(1)+" Mbps，4 连接并行 · "
+     +res.ep+" 端点，非 YouTube 官方数据）。"
      +(top?"推荐最高流畅画质："+top[0]+"。":"当前带宽偏低，建议 360p 以下。")
      +"实际体验还受节点延迟、YouTube 服务器与时段影响。";
    }catch(e){bwEl.textContent="—";
