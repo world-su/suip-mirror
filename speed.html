@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>测速与延迟 · IP镜 SuIP Mirror</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%230071e3' stroke-width='5'/%3E%3Ccircle cx='24' cy='24' r='4.5' fill='%230071e3'/%3E%3C/svg%3E">
+<meta name="keywords" content="测速与延迟,ip检测,出口ip,平台地区,ip测速,dns泄露,webrtc泄露,what is my ip,ip checker,region check">
+<link rel="canonical" href="https://ip.world-su.com/speed.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="测速与延迟 · IP镜 SuIP Mirror">
+<meta property="og:description" content="下载上传与全球延迟测速入口">
+<meta property="og:url" content="https://ip.world-su.com/speed.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="下载上传与全球延迟测速入口">
+<link rel="stylesheet" href="/shared.css">
+</head><body>
+<nav><div class="navin"><a class="logo" href="/">IP镜 <span class="mut" style="font-weight:500;font-size:14px">SuIP Mirror</span></a><a class="nl" href="/">我的 IP</a><a class="nl" href="/platforms.html">检测大全</a><a class="nl" href="/check.html">出口检测</a><a class="nl" href="/leak.html">泄露检测</a><a class="nl" href="/speed.html">测速</a><a class="nl" href="/cn.html">国内平台</a><a class="nl" href="/global.html">国外平台</a><a class="nl" href="/dns.html">DNS</a><a class="nl" href="/ping.html">延迟</a><a class="nl" href="/guide.html">指南</a><span class="sp"></span><button class="btn g" id="themeBtn">深色</button></div></nav>
+<main><h1>测速与延迟</h1><p class="sub">下载上传与全球延迟测速入口，共 8 个入口，一键打开对比。</p><section class="card"><h2>当前出口</h2>
+<div class="kv"><div><span class="mut small">公网 IP</span><br><b id="myip" style="font-size:20px">检测中…</b></div>
+<div><span class="mut small">国家 / 地区</span><br><b id="mycountry" style="font-size:20px">—</b></div>
+<div><span class="mut small">城市 / 运营商</span><br><b id="mycity">—</b></div></div>
+<p class="row" style="margin-top:10px"><button class="btn g" id="recheck">重新检测出口</button></p></section><section class="card"><div class="search"><input id="q" type="search" placeholder="搜索本页入口" aria-label="搜索"></div></section><section class="card"><h2>测速 / 延迟 <span class="mut small">8 个</span></h2><div class="grid"><div class="tool" data-name="speedtest下载/上传/ping"><h3>Speedtest</h3><p class="mut small">下载/上传/Ping</p><p><a href="https://www.speedtest.net/" target="_blank" rel="noopener">打开检测 →</a></p></div><div class="tool" data-name="fast.comnetflix节点测速"><h3>Fast.com</h3><p class="mut small">Netflix节点测速</p><p><a href="https://fast.com/" target="_blank" rel="noopener">打开检测 →</a></p></div><div class="tool" data-name="cloudflare speed延迟/抖动/带宽"><h3>Cloudflare Speed</h3><p class="mut small">延迟/抖动/带宽</p><p><a href="https://speed.cloudflare.com/" target="_blank" rel="noopener">打开检测 →</a></p></div><div class="tool" data-name="nperf全球测速"><h3>nPerf</h3><p class="mut small">全球测速</p><p><a href="https://www.nperf.com/" target="_blank" rel="noopener">打开检测 →</a></p></div><div class="tool" data-name="测速网国内节点测速"><h3>测速网</h3><p class="mut small">国内节点测速</p><p><a href="https://www.speedtest.cn/" target="_blank" rel="noopener">打开检测 →</a></p></div><div class="tool" data-name="ip镜全球延迟多地延迟对比"><h3>IP镜全球延迟</h3><p class="mut small">多地延迟对比</p><p><a href="https://ip.world-su.com/ping.html" target="_blank" rel="noopener">打开检测 →</a></p></div><div class="tool" data-name="ping.pe全球ping/traceroute"><h3>ping.pe</h3><p class="mut small">全球Ping/Traceroute</p><p><a href="https://ping.pe/" target="_blank" rel="noopener">打开检测 →</a></p></div><div class="tool" data-name="globalping全球节点ping/dns"><h3>GlobalPing</h3><p class="mut small">全球节点Ping/DNS</p><p><a href="https://globalping.io/" target="_blank" rel="noopener">打开检测 →</a></p></div></div></section></main><footer>IP镜 · SuIP Mirror · <a href="/">IP 检测</a> · <a href="/platforms.html">检测大全</a> · <a href="/check.html">出口</a> · <a href="/leak.html">泄露</a> · <a href="/speed.html">测速</a> · <a href="/cn.html">国内平台</a> · <a href="/global.html">国外平台</a><br>外部链接为各平台官方入口，地区判断为参考，不构成账号可用性保证。<br>更多项目：<a href="https://world-su.com/" rel="noopener">Camp&SWT Leader</a> · <a href="https://vpn.world-su.com/" rel="noopener">SuLink 速连</a> · <a href="https://flash.world-su.com/" rel="noopener">邮闪</a> · <a href="https://tools.world-su.com/" rel="noopener">工具岛</a></footer><script src="/shared.js"></script>
+<script>
+const {$,esc,jget}=SuIP;
+async function myip(){$("myip").textContent="检测中…";
+ try{const d=await jget("https://ipapi.co/json/",8000);
+  $("myip").textContent=d.ip||"—";$("mycountry").textContent=(d.country_name||"—")+" ("+(d.country_code||"")+")";
+  $("mycity").textContent=[d.city,d.region,d.org].filter(Boolean).join(" · ")||"—";}
+ catch(e){try{const d=await jget("https://ipwho.is/",8000);
+   $("myip").textContent=d.ip||"—";$("mycountry").textContent=(d.country||"—")+" ("+(d.country_code||"")+")";
+   $("mycity").textContent=[d.city,d.region,d.connection&&d.connection.isp].filter(Boolean).join(" · ")||"—";}
+  catch(e2){$("myip").textContent="检测失败";}}}
+$("recheck").onclick=myip;myip();
+const q=$("q");if(q)q.addEventListener("input",e=>{const f=e.target.value.trim().toLowerCase();
+ document.querySelectorAll("[data-name]").forEach(el=>{el.style.display=!f||el.dataset.name.includes(f)?"":"none"})});
+</script>
+</body></html>
