@@ -13,7 +13,22 @@
 <meta name="twitter:card" content="summary">
 <meta name="description" content="下载上传与全球延迟测速入口">
 <link rel="stylesheet" href="/shared.css">
-</head><body>
+<style>
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+h1{background:linear-gradient(100deg,var(--ac),var(--ac2),var(--ac3),var(--ac));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:220% 0}}
+.card{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out)}
+.card.in{opacity:1;transform:none}
+.tool{transition:transform .25s var(--spring),box-shadow .25s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.tool:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 14px 34px rgba(0,113,227,.16),inset 0 1px 0 rgba(255,255,255,.35)}}
+.tool:active{transform:scale(.97)}
+.tool a{transition:letter-spacing .2s var(--ease-out)}
+@media(hover:hover){.tool:hover a{letter-spacing:.4px}}
+#myip{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.exitbar{height:6px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:14px}
+.exitbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac3));transition:width 1s var(--ease-out)}
+@media(prefers-reduced-motion:reduce){h1{animation:none}.card{opacity:1;transform:none;transition:none}.tool{transition:none}}
+</style></head><body>
 <nav><div class="navin"><a class="logo" href="/">IP镜 <span class="mut" style="font-weight:500;font-size:14px">SuIP Mirror</span></a><a class="nl" href="/">我的 IP</a><a class="nl" href="/platforms.html">检测大全</a><a class="nl" href="/check.html">出口检测</a><a class="nl" href="/leak.html">泄露检测</a><a class="nl" href="/speed.html">测速</a><a class="nl" href="/cn.html">国内平台</a><a class="nl" href="/global.html">国外平台</a><a class="nl" href="/dns.html">DNS</a><a class="nl" href="/ping.html">延迟</a><a class="nl" href="/guide.html">指南</a><span class="sp"></span><button class="btn g" id="themeBtn">深色</button></div></nav>
 <main><h1>测速与延迟</h1><p class="sub">下载上传与全球延迟测速入口，共 8 个入口，一键打开对比。</p><section class="card"><h2>当前出口</h2>
 <div class="kv"><div><span class="mut small">公网 IP</span><br><b id="myip" style="font-size:20px">检测中…</b></div>
@@ -34,4 +49,21 @@ $("recheck").onclick=myip;myip();
 const q=$("q");if(q)q.addEventListener("input",e=>{const f=e.target.value.trim().toLowerCase();
  document.querySelectorAll("[data-name]").forEach(el=>{el.style.display=!f||el.dataset.name.includes(f)?"":"none"})});
 </script>
-</body></html>
+<script>
+(function(){const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const cards=document.querySelectorAll(".card");
+ if(reduced||!("IntersectionObserver" in window)){cards.forEach(c=>c.classList.add("in"))}
+ else{const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add("in"),i*60);io.unobserve(e.target)}}),{threshold:.05});
+  cards.forEach(c=>io.observe(c));setTimeout(()=>cards.forEach(c=>c.classList.add("in")),2400)}
+ /* count roll in subtitle */
+ const sub=document.querySelector(".sub");
+ if(sub&&!reduced){sub.innerHTML=sub.innerHTML.replace(/(\d+)/,m=>'<b class="cnt" data-to="'+m+'">0</b>');
+  const el=sub.querySelector(".cnt");if(el){const to=+el.dataset.to,t0=performance.now();
+   (function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)})(t0)}}
+ /* exit progress bar */
+ const kv=document.querySelector(".kv");
+ if(kv){const bar=document.createElement("div");bar.className="exitbar";bar.innerHTML="<i></i>";kv.after(bar);
+  const ip=document.getElementById("myip");
+  new MutationObserver(()=>{if(ip&&/\d/.test(ip.textContent))bar.firstChild.style.width="100%"}).observe(ip,{childList:true,characterData:true,subtree:true})}
+})();
+</script></body></html>
