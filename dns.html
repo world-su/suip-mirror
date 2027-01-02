@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(localStorage.theme==="dark"||(!localStorage.theme&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
 <title>DNS 查询 · IP镜 SuIP Mirror — A/AAAA/MX/TXT 记录与邮箱体检</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230071e3'/%3E%3Cstop offset='.55' stop-color='%2364d2ff'/%3E%3Cstop offset='1' stop-color='%23bf5af2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='24' cy='24' r='4.5' fill='url(%23g)'/%3E%3C/svg%3E">
 <meta name="keywords" content="dns查询,dns记录查询,a记录,aaaa记录,mx记录,txt记录,cname,ns记录,soa,ptr反向解析,caa,spf查询,dmarc查询,dkim查询,域名解析查询,doh,dns over https,cloudflare dns,google dns,ttl,dnssec,邮箱记录,dns传播,dns checker,dns lookup,mx lookup,spf checker,dmarc checker,nameserver,域名解析生效,IP查询,IP地址,公网IP,我的IP,IP归属地,IP定位,IPv4,IPv6,ASN,运营商,IP信誉,黑名单,DNS泄露,WebRTC泄露,浏览器指纹,网络诊断,延迟测试,测速,IP工具,SuIP,IP镜,what is my ip,ip lookup,ip checker,network tools,speed test,latency,ping,proxy detection,vpn detection,出口IP,真实IP,隐私检测,风险评分,域名解析,whois,rdap,ipv6检测,使用指南,网络工具箱,免费工具,在线工具,ip address,public ip,geolocation,timezone,isp lookup,asn lookup,ip reputation,blacklist check,ip段,子网计算,cidr,mac地址,ua查询,屏幕分辨率,时区查询,语言检测,canvas指纹,webgl,硬件检测,网络类型,连接类型,匿名检测,安全检测,欺诈评分,abuse检测,spam检测,邮件黑名单,域名黑名单">
@@ -14,10 +15,16 @@
 <meta name="twitter:title" content="DNS 查询 · IP镜 SuIP Mirror — A/AAAA/MX/TXT 记录与邮箱体检">
 <meta name="twitter:description" content="Cloudflare DoH + Google DoH 双解析器对比：A、AAAA、CNAME、MX、TXT、NS、SOA、PTR、CAA 记录查询，邮箱 MX/SPF/DMARC/DKIM 体检。">
 <meta name="description" content="Cloudflare DoH + Google DoH 双解析器对比：A、AAAA、CNAME、MX、TXT、NS、SOA、PTR、CAA 记录查询，邮箱 MX/SPF/DMARC/DKIM 体检。">
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=20270102h">
 </head><body>
-<nav><div class="navin"><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset=".55" stop-color="#64d2ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="none" stroke="url(#lg)" stroke-width="5"/><path d="M14 31a13 13 0 0 1 20-14" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="24" cy="24" r="4.5" fill="url(#lg)"/></svg>IP镜 <span class="mut" style="font-weight:500;font-size:14px">SuIP Mirror</span></a><a class="nl" href="/">我的 IP</a><a class="nl" href="/dns.html" aria-current="page">DNS 查询</a><a class="nl" href="/whois.html">WHOIS</a><a class="nl" href="/ping.html">全球延迟</a><a class="nl" href="/ipv6.html">IPv6 检测</a><a class="nl" href="/guide.html">使用指南</a><span class="sp"></span><button class="btn g" id="themeBtn">深色</button></div></nav>
 <main>
+<div class="topbar">
+ <a class="logoip" href="/">ip<small>IP镜 · SUIP MIRROR</small></a>
+ <div class="iconrow"><button class="iconbtn themebtn" id="themeBtn" aria-label="深色模式">深色</button></div>
+</div>
+<div class="quicklinks">
+ <a href="/platforms.html">检测大全</a><a href="/check.html">出口检测</a><a href="/leak.html">泄露检测</a><a href="/speed.html">测速</a><a href="/cn.html">国内平台</a><a href="/global.html">国外平台</a><a href="/dns.html">DNS</a><a href="/ping.html">延迟</a><a href="/ipv6.html">IPv6</a><a href="/whois.html">Whois</a><a href="/guide.html">指南</a>
+</div>
 <h1>DNS 查询</h1><p class="sub">双解析器对比，一眼看出记录、TTL 与 DNSSEC 状态。</p>
 
 <section class="card"><h2>DNS 记录查询</h2>
@@ -49,9 +56,9 @@
 <p class="hint" style="margin-top:14px">两个解析器结果不同，通常是 Anycast 就近返回或缓存未同步，不等于解析错误。状态码：0 正常，2 SERVFAIL，3 NXDOMAIN（域名不存在），5 REFUSED。</p></section>
 
 </main>
-<footer>IP镜 · SuIP Mirror · <a href="/">IP 检测</a> · <a href="/dns.html">DNS</a> · <a href="/whois.html">WHOIS</a> · <a href="/ping.html">延迟测速</a> · <a href="/ipv6.html">IPv6</a> · <a href="/guide.html">指南</a><br>
-结果来自公开接口与浏览器本地信号，为估算参考，不构成账号可用性保证。<br>更多项目：<a href="https://world-su.com/" rel="noopener">Camp&SWT Leader</a> · <a href="https://vpn.world-su.com/" rel="noopener">SuLink 速连</a> · <a href="https://flash.world-su.com/" rel="noopener">邮闪</a> · <a href="https://tools.world-su.com/" rel="noopener">工具岛</a></footer>
-<script src="/shared.js"></script>
+<footer>IP镜 · SuIP Mirror · <a href="/">IP 检测</a> · <a href="/platforms.html">检测大全</a> · <a href="/check.html">出口</a> · <a href="/leak.html">泄露</a> · <a href="/speed.html">测速</a> · <a href="/cn.html">国内平台</a> · <a href="/global.html">国外平台</a><br>外部链接为各平台官方入口，地区判断为参考，不构成账号可用性保证。<br>更多项目：<a href="https://world-su.com/" rel="noopener">Camp&SWT Leader</a> · <a href="https://vpn.world-su.com/" rel="noopener">SuLink 速连</a> · <a href="https://flash.world-su.com/" rel="noopener">邮闪</a> · <a href="https://tools.world-su.com/" rel="noopener">工具岛</a></footer>
+<nav class="tabbar" aria-label="主导航"><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>概览</span></a><a href="/platforms.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg><span>大全</span></a><a href="/cn.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 21V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg><span>国内</span></a><a href="/global.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>国外</span></a><a href="/speed.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span>测速</span></a></nav>
+<script src="/shared.js?v=20270102h"></script>
 <script>
 const {$,esc,jget,tag}=SuIP;
 const TYPES={1:"A",2:"NS",5:"CNAME",6:"SOA",12:"PTR",15:"MX",16:"TXT",28:"AAAA",33:"SRV",43:"DS",48:"DNSKEY",257:"CAA"};
