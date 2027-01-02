@@ -84,7 +84,18 @@ window.SuIP=(()=>{
  "下载上传与全球延迟测速入口，共 8 个入口，一键打开对比。":"Download, upload and latency tests, 8 entries.",
  "抖音快手B站等国内平台看到的地区，共 20 个入口，一键打开对比。":"The region 20 CN platforms see.",
  "流媒体/AI/社交/游戏/金融平台地区，共 67 个入口，一键打开对比。":"Streaming / AI / social / games / finance, 67 entries."};
- const PHRASE=[["地区可用性提示","region availability hint"],["地区可用提示","region availability hint"],
+ const PHRASE=[["IP镜 · SUIP MIRROR","SUIP MIRROR"],["IP镜","SuIP"],["信誉分","reputation"],["文本","text"],
+ ["端口","port"],["代理","proxy"],["指纹","fingerprint"],["风险","risk"],["解锁","unlock"],["状态","status"],
+ ["抖动","jitter"],["带宽","bandwidth"],["番剧","anime"],["版权","copyright"],["地址","address"],
+ ["数据源","sources"],["浏览器实测","browser tests"],["推断","inferred"],["大概率按这省市算","likely uses this city"],
+ ["还会结合","also uses"],["手机","phone"],["历史","history"],["可能与此不同","may differ"],
+ ["等","etc. "],["端点","endpoint"],["连通性","connectivity"],["实测","measured"],["返回","response"],
+ ["热门","hot "],["搜索结果","search results"],["微信","WeChat"],["抖音","Douyin"],["快手","Kuaishou"],["小红书","Xiaohongshu"],["淘宝","Taobao"],
+ ["京东","JD"],["爱奇艺","iQIYI"],["腾讯视频","Tencent Video"],["优酷","Youku"],["网易云","NetEase"],
+ ["百度","Baidu"],["微博","Weibo"],["知乎","Zhihu"],["字节跳动","ByteDance"],["搜狐","Sohu"],
+ ["卡","card"],["与","and "],["实际","actually "],["按","by "],["这","this "],["算",""],
+ ["结合","uses "],["同城","local"],["推荐","recommendations"],
+ ["地区可用性提示","region availability hint"],["地区可用提示","region availability hint"],
  ["地区限制提示","region restriction hint"],["地区不支持提示","unsupported-region hint"],
  ["版权地区限制","copyright region restriction"],["歌曲版权地区限制","music copyright region"],
  ["番剧地区片单","anime regional catalog"],["地区片单","regional catalog"],["地区片库","regional library"],
@@ -112,7 +123,13 @@ window.SuIP=(()=>{
  ["科技","tech"],["购物","shopping"],["金融","finance"],["平台","platforms"],
  ["地图","maps"],["显示的","shown "],["漂移","drift"],["城市","city"],["是否",""],
  ["英国","UK "],["美国","US "],["机房","datacenter "],["colo地区","colo region"],
- ["趋势","trending"],["语言/","language/"],["/","/"]];
+ ["标记","flag"],["类型","type"],["码","code"],["值","value"],["一致","consistency"],["版","version"],
+ ["库","database"],["多","multi-"],["区","region"],["流","feed"],["发现","discover"],["登录","login"],
+ ["脚","footer"],["片单","catalog"],["片库","library"],["站","site"],["淘","Taobao"],["音乐","Music"],
+ ["探测","probe"],["归类","grouped"],["各站点为准","each site prevails"],["以","by "],["为准","prevails"],
+ ["外部","external"],["大全","directory"],["诊断","diagnostics"],["网络","network"],["地址","address"],
+ ["大概率","likely"],["省市","city"],["性",""],["页"," page"],["地",""],["宝",""],
+ ["歌曲","song "],["各","each "],["点",""],["趋势","trending"],["语言/","language/"],["/","/"]];
  function trText(t){
   const key=t.trim();if(!key||!/[\u4e00-\u9fff]/.test(key))return t;
   if(I18N[key])return t.replace(key,I18N[key]);
@@ -124,6 +141,8 @@ window.SuIP=(()=>{
  const orig=new WeakMap();
  function applyI18n(){
   document.documentElement.lang=lang==="en"?"en":"zh-CN";
+  if(!document._zhTitle)document._zhTitle=document.title;
+  document.title=lang==="en"?trText(document._zhTitle):document._zhTitle;
   const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
   for(const n of nodes){
