@@ -13,10 +13,10 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="description" content="公网 IPv4/IPv6 双探测、归属地、运营商、ASN、信誉评分、网络连通性延迟、网站分流出口、AI 平台可用性与检测大全一站检测。">
-<link rel="stylesheet" href="/shared.css?v=20270102d">
+<link rel="stylesheet" href="/shared.css?v=20270102g">
 <style>
 :root{--gold:#e8c98a;--gold2:#b98a3e}
-main{max-width:860px;margin:auto;padding:18px 16px calc(104px + env(safe-area-inset-bottom))}
+main{max-width:860px;margin:auto;padding:18px 16px 10px}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 14px}
 .logoip{font-size:34px;font-weight:800;letter-spacing:-.04em;color:var(--ac);line-height:1}
 .logoip small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--mut);margin-top:3px}
@@ -49,29 +49,29 @@ main{max-width:860px;margin:auto;padding:18px 16px calc(104px + env(safe-area-in
 .gold canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .gold::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 38%,rgba(255,236,190,.14) 50%,transparent 62%);transform:translateX(-120%);animation:shine 5.5s var(--ease-in-out) infinite}
 @keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
-.plain{background:var(--card);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line)}
+.plain{background:var(--card);border:1px solid var(--line)}
 .plain .meta{color:var(--mut)}
 .plain .pill{background:color-mix(in srgb,var(--ac) 13%,transparent);color:var(--ac)}
 .plain .ip{color:var(--ac)}
 .plain .loc{color:var(--tx)}.plain .isp{color:var(--mut)}
 .plain .scorebox .num{color:var(--ok)}.plain .scorebox .lab{color:var(--ok)}
 @media(max-width:560px){.probe{padding:20px 16px 18px}.scorebox{right:12px}.scorebox .num{font-size:52px}.probe .ip{font-size:clamp(19px,5.9vw,27px)}.probe .loc,.probe .isp{max-width:calc(100% - 104px);overflow-wrap:anywhere}.probe .meta{max-width:calc(100% - 104px)}}
-.sec{background:var(--card);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line);border-radius:26px;padding:20px;margin:0 0 16px;box-shadow:var(--shadow)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;margin:0 0 16px;box-shadow:var(--shadow)}
 .sechead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .sechead h2{font-size:20px;margin:0}
 .sechead a{font-size:14.5px;color:var(--mut);white-space:nowrap}
 .conn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:520px){.conn{gap:9px}.citem{padding:12px 10px 11px}.citem .nm{font-size:14px;gap:5px}.citem .nm svg{width:16px;height:16px}.ms{font-size:11.5px;padding:2px 6px}.sec{padding:18px 14px}}
+@media(max-width:520px){.conn{gap:9px}.citem{padding:12px 10px 11px}.citem .nm{font-size:14px;gap:5px}.citem .nm svg{width:16px;height:16px}.ms{font-size:11px;padding:2px 5px}.dots{gap:3px}.dots i{width:6px;height:6px}.sec{padding:18px 14px}}
 .citem{background:var(--chip);border-radius:18px;padding:14px 13px 12px;min-width:0;overflow:hidden;transition:transform .22s var(--spring)}
 @media(hover:hover) and (pointer:fine){.citem:hover{transform:translateY(-2px)}}
 .citem .r1{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
-.citem .nm{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citem .nm{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
 .citem .nm svg{width:18px;height:18px;color:var(--mut);flex:none}
 .ms{flex:none;border-radius:10px;padding:3px 7px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);white-space:nowrap}
 .ms.mid{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
 .ms.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 .ms.wait{background:var(--chip);color:var(--mut)}
-.dots{display:flex;gap:4px;margin-top:11px}
+.dots{display:flex;gap:4px;align-items:center}.r2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--ok);animation:dotpop .45s var(--spring) both;animation-delay:calc(var(--i)*55ms)}
 .dots i.on.mid{background:#e6a817}.dots i.on.bad{background:var(--bad)}
@@ -92,8 +92,8 @@ details.sites p{color:var(--mut);font-size:13.5px;line-height:1.9;margin:4px 0}
 .quicklinks{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 16px}
 .quicklinks a{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:980px;padding:9px 16px;font-size:14px;font-weight:600;transition:transform .18s var(--ease-out)}
 .quicklinks a:active{transform:scale(.96)}
-footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px 8px;line-height:1.9}
-nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:2px;width:min(430px,calc(100vw - 20px));height:64px;padding:6px;border-radius:30px;background:color-mix(in srgb,var(--card-solid) 78%,transparent);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--line);box-shadow:0 14px 44px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.4)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px calc(104px + env(safe-area-inset-bottom));line-height:1.9}
+nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:2px;width:min(430px,calc(100vw - 20px));height:64px;padding:6px;border-radius:30px;background:color-mix(in srgb,var(--card-solid) 92%,transparent);border:1px solid var(--line);box-shadow:0 14px 44px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.4)}
 .tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:23px;color:var(--mut);font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap;transition:transform .18s var(--ease-out),background .2s,color .2s}
 .tabbar a span{white-space:nowrap}
 .tabbar a svg{width:21px;height:21px;flex:none}
@@ -105,7 +105,7 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
 .modal .box{background:var(--card-solid);border-radius:26px;padding:26px;text-align:center;max-width:320px;margin:16px;animation:pop .32s var(--spring)}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
 .modal img{width:220px;height:220px;border-radius:14px;background:#fff}
-.reveal{opacity:0;transform:translateY(20px) scale(.99);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:calc(var(--d,0)*80ms)}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease-out),transform .45s var(--ease-out);transition-delay:calc(var(--d,0)*45ms)}
 .reveal.in{opacity:1;transform:none}
 
 .dy{margin:0 0 16px;border-radius:20px;padding:18px;background:linear-gradient(125deg,#141417,#23232b 55%,#2e1a24);color:#f5f5f7;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
@@ -127,40 +127,39 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
  <div class="logoip">ip<small>IP镜 · SUIP MIRROR</small></div>
  <div class="iconrow">
   <button class="iconbtn" id="qrBtn" aria-label="二维码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></button>
-  <button class="iconbtn" id="langBtn" aria-label="语言"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h9M8.5 3v2c0 4-2.2 7.4-5 9.4M6 8.5c1.2 2.6 3.6 5 6.5 6.5M13 21l4.5-10L22 21M14.8 17h5.4"/></svg></button>
   <button class="iconbtn" id="themeBtn" aria-label="深色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></button>
  </div>
 </div>
 <div class="headrow">
- <h1><span data-en="Network Overview">网络概览</span><button class="eye" id="eyeBtn" aria-label="隐藏 IP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button></h1>
- <button class="rebtn" id="reBtn" data-en="Re-check">重新检测</button>
+ <h1><span>网络概览</span><button class="eye" id="eyeBtn" aria-label="隐藏 IP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button></h1>
+ <button class="rebtn" id="reBtn">重新检测</button>
 </div>
 
 <section class="probe gold reveal" style="--d:0" id="cardCn">
  <canvas id="particles"></canvas>
- <div class="meta"><span>IPv4 · <span data-en="Domestic probe">国内探测</span></span><span class="pill" id="cnKind">isp</span><span class="pill" id="cnType">家庭住宅 IP</span></div>
- <div class="ip"><span id="cnFlag"></span> <span id="cnIp">检测中…</span></div>
+ <div class="meta"><span>IPv4 · <span>国内探测</span></span><span class="pill" id="cnKind">检测中</span><span class="pill" id="cnType">类型判定中</span></div>
+ <div class="ip"><span id="cnFlag"></span> <span id="cnIp" class="skl">检测中…</span></div>
  <div class="loc" id="cnLoc">—</div>
  <div class="isp" id="cnIsp">—</div>
  <div class="scorebox"><div class="num" id="cnScore">0</div><div class="lab" id="cnScoreLab">👑 信誉分</div></div>
 </section>
 
 <section class="probe plain reveal" style="--d:1" id="cardExt">
- <div class="meta"><span>IPv4 · <span data-en="External probe">外部探测</span></span><span class="pill" id="extKind">hosting</span><span class="pill" id="extType">机房 IP</span></div>
- <div class="ip"><span id="extFlag"></span> <span id="extIp">检测中…</span></div>
+ <div class="meta"><span>IPv4 · <span>外部探测</span></span><span class="pill" id="extKind">检测中</span><span class="pill" id="extType">类型判定中</span></div>
+ <div class="ip"><span id="extFlag"></span> <span id="extIp" class="skl">检测中…</span></div>
  <div class="loc" id="extLoc">—</div>
  <div class="isp" id="extIsp">—</div>
- <div class="scorebox"><div class="num" id="extScore">0</div><div class="lab" data-en="IP reputation">IP 信誉分</div></div>
+ <div class="scorebox"><div class="num" id="extScore">0</div><div class="lab">IP 信誉分</div></div>
 </section>
 <p class="note">信誉分为 IP 类型与 ASN 信号的综合估算，不构成账号可用性保证。双探测分别走国内与国外数据源，分流环境下可能显示两个出口。</p>
 
 <section class="sec reveal" style="--d:2">
- <div class="sechead"><h2 data-en="Connectivity">网络连通性</h2><a href="/speed.html"><span data-en="More">查看更多</span> ›</a></div>
+ <div class="sechead"><h2>网络连通性</h2><a href="/speed.html"><span>查看更多</span> ›</a></div>
  <div class="conn" id="connGrid"></div>
 
 </section>
  <div class="dy reveal" style="--d:2" id="dyCard">
-  <div class="dyt"><span data-en="Douyin IP location">抖音 IP 位置</span><span class="dypill" id="dyVerdict">推断中…</span></div>
+  <div class="dyt"><span>抖音 IP 位置</span><span class="dypill" id="dyVerdict">推断中…</span></div>
   <div class="dyloc" id="dyLoc">检测中…</div>
   <div class="dyip" id="dyIp">按国内出口推断抖音看到的位置</div>
   <div class="dyms"><div class="n" id="dyMs">0</div><div class="l">字节端点 ms</div></div>
@@ -178,13 +177,13 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
 </section>
 
 <section class="sec reveal" style="--d:3">
- <div class="sechead"><h2 data-en="Site split exits">网站分流出口</h2><a href="/platforms.html"><span data-en="View all">查看全部</span> ›</a></div>
+ <div class="sechead"><h2>网站分流出口</h2><a href="/platforms.html"><span>查看全部</span> ›</a></div>
  <div id="splitList"></div>
  <details class="sites"><summary>包含哪些站点</summary><p id="splitSites"></p></details>
 </section>
 
 <section class="sec reveal" style="--d:4" id="ai">
- <div class="sechead"><h2 data-en="AI access overview">AI 访问概览</h2><a href="/global.html"><span data-en="More platforms">更多平台</span> ›</a></div>
+ <div class="sechead"><h2>AI 访问概览</h2><a href="/global.html"><span>更多平台</span> ›</a></div>
  <div class="ailist" id="aiGrid"></div>
  <p class="note" style="margin:12px 0 0">可达性为浏览器实测，地区可用性取决于上方出口 IP。</p>
 </section>
@@ -198,20 +197,14 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
 更多项目：<a href="https://world-su.com/" rel="noopener">Camp&amp;SWT Leader</a> · <a href="https://vpn.world-su.com/" rel="noopener">SuLink 速连</a> · <a href="https://flash.world-su.com/" rel="noopener">邮闪</a> · <a href="https://tools.world-su.com/" rel="noopener">工具岛</a></footer>
 </main>
 
-<nav class="tabbar" aria-label="主导航">
- <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span data-en="Overview">概览</span></a>
- <a href="#ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>AI</span></a>
- <a href="/speed.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span data-en="Status">状态</span></a>
- <a href="/leak.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 4v5M15 4v5M7 9h10v3a5 5 0 0 1-10 0zM12 17v4"/></svg><span data-en="Network">网络</span></a>
- <a href="/platforms.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg><span data-en="Browser">浏览器</span></a>
-</nav>
+<nav class="tabbar" aria-label="主导航"><a href="/" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>概览</span></a><a href="/platforms.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg><span>大全</span></a><a href="/cn.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 21V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg><span>国内</span></a><a href="/global.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>国外</span></a><a href="/speed.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span>测速</span></a></nav>
 
 <div class="modal" id="qrModal" role="dialog" aria-label="二维码"><div class="box">
  <img id="qrImg" alt="IP镜二维码" width="220" height="220">
  <p style="margin:14px 0 4px;font-weight:700">ip.world-su.com</p>
  <p style="margin:0;color:var(--mut);font-size:13.5px">扫码打开 IP镜</p>
 </div></div>
-<script src="/shared.js?v=20270102e"></script>
+<script src="/shared.js?v=20270102g"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -224,15 +217,6 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 setTimeout(()=>document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in")),2400);
 
 /* theme: bound once in shared.js */
-
-/* language toggle zh/en for labelled headings */
-let lang=localStorage.suipLang||"zh";
-function applyLang(){document.querySelectorAll("[data-en]").forEach(el=>{
- if(!el.dataset.zh)el.dataset.zh=el.textContent;
- el.textContent=lang==="en"?el.dataset.en:el.dataset.zh;});
- document.documentElement.lang=lang==="en"?"en":"zh-CN";}
-$("langBtn").addEventListener("click",()=>{lang=lang==="en"?"zh":"en";localStorage.suipLang=lang;applyLang();});
-applyLang();
 
 /* QR modal */
 $("qrBtn").addEventListener("click",()=>{
@@ -257,13 +241,16 @@ function countNum(el,to){if(reduced){el.textContent=to;return}
 
 function flag(cc){if(!cc||cc.length!==2)return"🌐";
  return String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0)))}
-const HOSTING=/amazon|google|microsoft|cloudflare|digitalocean|linode|vultr|ovh|hetzner|oracle|alibaba|tencent cloud|hosting|datacenter|data center|server/i;
-const ISPCN=/telecom|unicom|mobile|china net|chinanet|电信|联通|移动/i;
+const HOSTING=/amazon|aws|google|microsoft|azure|cloudflare|digitalocean|linode|vultr|ovh|hetzner|oracle|alibaba|tencent|hosting|datacenter|data center|server|cloud/i;
+const ISPCN=/telecom|unicom|mobile|china net|chinanet|电信|联通|移动|广电|broadcast/i;
+const ISPEN=/comcast|verizon|at&t|charter|spectrum|cox|centurylink|frontier|t-mobile|vodafone|orange|telefonica|deutsche telekom|bt |virgin|sky |ntt|kddi|softbank|singtel|starhub|hkt|hkbn|chunghwa|kt |sk broadband/i;
 function classify(d){
- const org=(d.org||"")+" "+(d.isp||"");
+ const org=((d.org||"")+" "+(d.isp||"")).trim();
  if(d.type==="hosting"||HOSTING.test(org))return{kind:"hosting",label:"机房 IP",score:85};
  if(ISPCN.test(org))return{kind:"isp",label:"家庭住宅 IP",score:100};
- return{kind:"isp",label:"家庭住宅 IP",score:96};}
+ if(d.cc==="CN"&&org)return{kind:"isp",label:"家庭住宅 IP",score:96};
+ if(ISPEN.test(org))return{kind:"isp",label:"家庭住宅 IP",score:96};
+ return{kind:"未知",label:"类型未判定",score:null};}
 
 async function jget(url,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||9000);
  try{const r=await fetch(url,{signal:c.signal,cache:"no-store"});if(!r.ok)throw 0;return await r.json()}
@@ -310,12 +297,12 @@ async function externalProbe(){
 function fill(prefix,d){
  const c=classify(d);
  $(prefix+"Flag").textContent=flag(d.cc);
- $(prefix+"Ip").textContent=mask(d.ip);
+ $(prefix+"Ip").classList.remove("skl");$(prefix+"Ip").textContent=mask(d.ip);
  $(prefix+"Loc").textContent=[d.country,d.region,d.city].filter(Boolean).join(" · ")||"—";
  $(prefix+"Isp").textContent=[d.org,d.asn].filter(Boolean).join(" · ")||"—";
  $(prefix+"Kind").textContent=c.kind;
  $(prefix+"Type").textContent=c.label;
- countNum($(prefix+"Score"),c.score);
+ if(c.score==null)$(prefix+"Score").textContent="—";else countNum($(prefix+"Score"),c.score);
  if(prefix==="cn")$("cnScoreLab").innerHTML=c.score>=100?"👑 满分信誉":"👑 信誉分";
  return c;}
 
@@ -339,7 +326,7 @@ const CONN=[
  ["GitHub","https://github.com/"],["淘宝","https://www.taobao.com/"]];
 const GLOBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>';
 $("connGrid").innerHTML=CONN.map((c,i)=>
- `<div class="citem"><div class="r1"><span class="nm">${GLOBE}${c[0]}</span><span class="ms wait" id="ms${i}">···</span></div><div class="dots" id="dots${i}">${"<i></i>".repeat(8)}</div></div>`).join("");
+ `<div class="citem"><div class="r1"><span class="nm">${GLOBE}${c[0]}</span></div><div class="r2"><div class="dots" id="dots${i}">${"<i></i>".repeat(8)}</div><span class="ms wait" id="ms${i}">···</span></div></div>`).join("");
 async function timed(url,ms){const t0=performance.now(),c=new AbortController(),
  t=setTimeout(()=>c.abort(),ms||8000);
  try{await fetch(url,{mode:"no-cors",cache:"no-store",signal:c.signal});
@@ -388,22 +375,23 @@ async function runAi(){
   ps=Array.from({length:42},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.6)*devicePixelRatio,
    vx:(Math.random()-.5)*.22*devicePixelRatio,vy:-(Math.random()*.35+.08)*devicePixelRatio,a:Math.random()*.55+.15}))}
  size();addEventListener("resize",size);
- (function loop(){ctx.clearRect(0,0,W,H);
+ let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
+ (function loop(){if(vis&&!document.hidden){ctx.clearRect(0,0,W,H);
   for(const p of ps){p.x+=p.vx;p.y+=p.vy;
    if(p.y<-4){p.y=H+4;p.x=Math.random()*W}if(p.x<-4)p.x=W+4;if(p.x>W+4)p.x=-4;
-   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(246,223,174,${p.a})`;ctx.fill()}
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(246,223,174,${p.a})`;ctx.fill()}}
   requestAnimationFrame(loop)})();})();
 
 async function runAll(){
- const btn=$("reBtn");btn.disabled=true;btn.textContent=lang==="en"?"Checking…":"检测中…";
+ const btn=$("reBtn");btn.disabled=true;btn.textContent="检测中…";
  const [cn,ext]=await Promise.allSettled([domesticProbe(),externalProbe()]);
  lastExt=ext.status==="fulfilled"?ext.value:null;
  const cnOk=cn.status==="fulfilled"&&cn.value;lastCn=cnOk?cn.value:lastExt;
  if(lastCn&&!cnOk){$("cnType").textContent="国内探测失败 · 显示外部出口"}
- if(lastCn)fill("cn",lastCn);else{$("cnIp").textContent="检测失败"}
- if(lastExt)fill("ext",lastExt);else{$("extIp").textContent="检测失败"}
+ if(lastCn)fill("cn",lastCn);else{$("cnIp").classList.remove("skl");$("cnIp").textContent="检测失败"}
+ if(lastExt)fill("ext",lastExt);else{$("extIp").classList.remove("skl");$("extIp").textContent="检测失败"}
  renderSplit();dyMs=null;renderDouyin();
- btn.disabled=false;btn.textContent=lang==="en"?"Re-check":"重新检测";
+ btn.disabled=false;btn.textContent="重新检测";
  runConn();runAi();}
 $("reBtn").addEventListener("click",runAll);
 renderSplit();runAll();
