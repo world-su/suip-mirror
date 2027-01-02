@@ -5,13 +5,18 @@ window.SuIP=(()=>{
  const $=id=>document.getElementById(id);
  const esc=s=>String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- /* theme (skip if index inline script already bound the button) */
- if(localStorage.theme==="dark"||(!localStorage.theme&&matchMedia("(prefers-color-scheme: dark)").matches))
+ /* theme: single binder for all pages; head inline script pre-applies saved theme */
+ const store={get(){try{return localStorage.theme}catch(e){return null}},
+  set(v){try{localStorage.theme=v}catch(e){}}};
+ if(store.get()==="dark"||(!store.get()&&matchMedia("(prefers-color-scheme: dark)").matches))
   document.documentElement.classList.add("dark");
  const tb=$("themeBtn");
- if(tb){const sync=()=>tb.textContent=document.documentElement.classList.contains("dark")?"浅色":"深色";sync();
-  if(!tb.onclick)tb.addEventListener("click",()=>{document.documentElement.classList.toggle("dark");
-   localStorage.theme=document.documentElement.classList.contains("dark")?"dark":"light";sync()});}
+ if(tb&&!tb.dataset.themeBound){tb.dataset.themeBound="1";
+  const sync=()=>{const d=document.documentElement.classList.contains("dark");
+   tb.textContent=d?"浅色":"深色";tb.setAttribute("aria-label",d?"切换浅色模式":"切换深色模式")};
+  sync();
+  tb.addEventListener("click",()=>{document.documentElement.classList.toggle("dark");
+   store.set(document.documentElement.classList.contains("dark")?"dark":"light");sync()});}
  /* copy buttons (skip ones index already bound) */
  document.querySelectorAll("[data-copy]").forEach(b=>{if(b.onclick)return;
   b.addEventListener("click",async()=>{const el=$(b.dataset.copy);const v=el?el.textContent.trim():"";

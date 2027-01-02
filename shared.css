@@ -156,3 +156,39 @@ nav.tabbar{position:fixed;top:auto;left:50%;right:auto;transform:translateX(-50%
 }
 @media(min-width:900px){main{padding-top:34px}}
 img,svg,video,canvas{max-width:100%}
+
+/* === 逐页统一 (2027-01-02): 与首页同顶部/同卡片/同宽度，防溢出 === */
+main{max-width:860px;margin:auto;padding:18px 16px calc(104px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 14px}
+.logoip{font-size:34px;font-weight:800;letter-spacing:-.04em;color:var(--ac);line-height:1}
+.logoip small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--mut);margin-top:3px}
+.iconrow{display:flex;gap:8px}
+.iconbtn{width:44px;height:44px;font-size:12.5px;font-weight:600;white-space:nowrap;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);display:grid;place-items:center;transition:transform .18s var(--ease-out),background .2s}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn svg{width:21px;height:21px}
+.quicklinks{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 16px}
+.quicklinks a{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:980px;padding:9px 16px;font-size:14px;font-weight:600;transition:transform .18s var(--ease-out)}
+.quicklinks a:active{transform:scale(.96)}
+h1{font-size:26px;letter-spacing:-.01em;margin:4px 0 8px;line-height:1.25;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--tx);animation:none}
+.sub{font-size:15.5px;margin:0 0 16px}
+.card{border-radius:26px;padding:20px;margin:0 0 16px}
+.card h2{font-size:20px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.tool{min-width:0;overflow:hidden}
+.tool h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.kv>div{min-width:0}
+@media(max-width:640px){
+ main{padding:16px 14px calc(100px + env(safe-area-inset-bottom))}
+ .card{padding:18px 14px;border-radius:26px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .kv{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+ .tool{padding:14px 12px}
+ h1{font-size:24px}
+}
+@media(max-width:380px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
