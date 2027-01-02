@@ -323,7 +323,11 @@ window.SuIP=(()=>{
     if(e.isIntersecting){io2.disconnect();run()}}),{threshold:.15});
    io2.observe(card);
   }else run();});
- return{$ ,esc,num,digits,jget,timed,tag,reduced};
+ /* same-origin fallback: works whenever the page itself loads (CN-direct safe) */
+ async function ownExit(){const d=await jget("/api/ip",5000);
+  if(!d||!d.ip)throw new Error("no ip");return d}
+ async function geoOf(ip){return jget("/api/geo?ip="+encodeURIComponent(ip),6000)}
+ return{$ ,esc,num,digits,jget,timed,tag,reduced,ownExit,geoOf};
 })();
 
 /* today counter: daily unique visitors (server-side IP hash dedupe) */
