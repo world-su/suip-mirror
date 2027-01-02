@@ -105,6 +105,19 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px 8px;l
 .modal img{width:220px;height:220px;border-radius:14px;background:#fff}
 .reveal{opacity:0;transform:translateY(20px) scale(.99);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:calc(var(--d,0)*80ms)}
 .reveal.in{opacity:1;transform:none}
+
+.dy{margin-top:14px;border-radius:20px;padding:18px;background:linear-gradient(125deg,#141417,#23232b 55%,#2e1a24);color:#f5f5f7;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.dy::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.1) 50%,transparent 62%);transform:translateX(-120%);animation:shine 6s var(--ease-in-out) infinite;pointer-events:none}
+.dy .dyt{font-size:14px;color:#c7c7cc;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:relative;z-index:2}
+.dy .dypill{border-radius:980px;padding:3px 12px;font-size:12.5px;font-weight:700;background:rgba(254,44,85,.18);color:#ff7a96;border:1px solid rgba(254,44,85,.4)}
+.dy .dyloc{font-size:clamp(26px,6vw,38px);font-weight:800;letter-spacing:-.01em;margin:10px 0 6px;position:relative;z-index:2}
+.dy .dyip{font-size:15px;color:#d1d1d6;font-variant-numeric:tabular-nums;position:relative;z-index:2;line-height:1.8}
+.dy .dyms{position:absolute;right:18px;top:50%;transform:translateY(-50%);text-align:center;z-index:2}
+.dy .dyms .n{font-size:clamp(34px,9vw,52px);font-weight:800;line-height:1;color:#25f4ee;font-variant-numeric:tabular-nums}
+.dy .dyms .l{font-size:12.5px;color:#c7c7cc;margin-top:5px;font-weight:600}
+.dy .dynote{font-size:12.5px;color:#aeaeb2;line-height:1.7;margin:12px 0 0;position:relative;z-index:2}
+@media(max-width:560px){.dy{padding-right:104px}}
+@media(prefers-reduced-motion:reduce){.dy::after{animation:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.gold::after{animation:none}.dots i.on{animation:none}}
 </style></head><body>
 <main id="top">
@@ -142,6 +155,14 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px 8px;l
 <section class="sec reveal" style="--d:2">
  <div class="sechead"><h2 data-en="Connectivity">网络连通性</h2><a href="/speed.html"><span data-en="More">查看更多</span> ›</a></div>
  <div class="conn" id="connGrid"></div>
+
+ <div class="dy" id="dyCard">
+  <div class="dyt"><span data-en="Douyin IP location">抖音 IP 位置</span><span class="dypill" id="dyVerdict">推断中…</span></div>
+  <div class="dyloc" id="dyLoc">检测中…</div>
+  <div class="dyip" id="dyIp">按国内出口推断抖音看到的位置</div>
+  <div class="dyms"><div class="n" id="dyMs">0</div><div class="l">字节端点 ms</div></div>
+  <p class="dynote">按国内探测出口 IP 推断：抖音同城/推荐大概率按这个省市算。抖音实际还会结合手机定位、GPS、SIM 卡与账号历史，可能与此不同。</p>
+ </div>
 </section>
 
 <section class="sec reveal" style="--d:3">
@@ -183,7 +204,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px 8px;l
 "use strict";
 const $=id=>document.getElementById(id);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let hidden=false,lastCn=null,lastExt=null;
+let hidden=false,lastCn=null,lastExt=null,dyMs=null;
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});
@@ -215,6 +236,7 @@ $("eyeBtn").addEventListener("click",()=>{hidden=!hidden;renderIps();});
 function mask(ip){return hidden?String(ip).replace(/(\d+)\.(\d+)\.(\d+)\.(\d+)/,"$1.$2.*.*"):ip}
 function renderIps(){
  if(lastCn)$("cnIp").textContent=mask(lastCn.ip);
+ renderDouyin();
  if(lastExt)$("extIp").textContent=mask(lastExt.ip);
  renderSplit();}
 
@@ -281,6 +303,19 @@ function fill(prefix,d){
  if(prefix==="cn")$("cnScoreLab").innerHTML=c.score>=100?"👑 满分信誉":"👑 信誉分";
  return c;}
 
+
+/* douyin IP location inference from domestic probe */
+function renderDouyin(){
+ const d=lastCn;if(!d)return;
+ const loc=[d.country,d.region,d.city].filter(Boolean).join(" · ")||"—";
+ $("dyLoc").textContent=(flag(d.cc)+" "+loc).trim();
+ $("dyIp").textContent=mask(d.ip)+" · "+([d.org,d.asn].filter(Boolean).join(" · ")||"运营商未知");
+ $("dyVerdict").textContent=d.cc==="CN"
+  ?"抖音大概率显示 "+(d.city||d.region||"国内")
+  :"国外出口 · 抖音可能显示海外/受限";
+ if(dyMs!=null)countNum($("dyMs"),dyMs);
+ else $("dyMs").textContent="···";}
+
 /* connectivity */
 const CONN=[
  ["微信","https://weixin.qq.com/"],["YouTube","https://www.youtube.com/"],
@@ -296,6 +331,7 @@ async function timed(url,ms){const t0=performance.now(),c=new AbortController(),
 async function runConn(){
  await Promise.all(CONN.map(async(c,i)=>{
   const ms=await timed(c[1]),el=$("ms"+i),dots=$("dots"+i).children;
+  if(c[0]==="字节跳动"){dyMs=ms;renderDouyin()}
   if(ms==null){el.textContent="超时";el.className="ms bad";
    [...dots].forEach((d,j)=>{d.className="on bad";d.style.setProperty("--i",j)});return}
   el.textContent=ms+"ms";
@@ -349,7 +385,7 @@ async function runAll(){
  lastCn=cn.status==="fulfilled"&&cn.value?cn.value:lastExt;
  if(lastCn)fill("cn",lastCn);else{$("cnIp").textContent="检测失败"}
  if(lastExt)fill("ext",lastExt);else{$("extIp").textContent="检测失败"}
- renderSplit();
+ renderSplit();dyMs=null;renderDouyin();
  btn.disabled=false;btn.textContent=lang==="en"?"Re-check":"重新检测";
  runConn();runAi();}
 $("reBtn").addEventListener("click",runAll);
