@@ -66,5 +66,71 @@ window.SuIP=(()=>{
   try{await fetch(url,{mode:"no-cors",cache:"no-store",signal:c.signal});
    return Math.round(performance.now()-t0)}catch(e){return null}finally{clearTimeout(t)}}
  const tag=(t,c="")=>`<span class="tag ${c}">${esc(t)}</span>`;
+ /* YouTube quality smoothness: segmented download bandwidth estimate */
+ const YT_Q=[["144p",.15],["240p",.3],["360p",.7],["480p",1.1],["720p",2.5],["720p60",3.5],
+  ["1080p",5],["1080p60",7.5],["1440p",10],["1440p60",15],["2160p 4K",20],["2160p60",30]];
+ function ytVerdict(r){ /* r = bandwidth / needed */
+  if(r>=2.5)return[100,"秒开","var(--ok)"];
+  if(r>=1.5)return[Math.round(88+12*(r-1.5)),"流畅","var(--ok)"];
+  if(r>=1)return[Math.round(68+20*(r-1)/.5),"偶尔缓冲","var(--warn)"];
+  if(r>=.55)return[Math.round(38+30*(r-.55)/.45),"卡顿","var(--bad)"];
+  return[Math.max(5,Math.round(38*r/.55)),"看不了","var(--bad)"];}
+ async function dlSample(url,maxMs,maxBytes){
+  const c=new AbortController();let bytes=0;const t0=performance.now();
+  const timer=setTimeout(()=>c.abort(),maxMs);
+  try{const r=await fetch(url,{cache:"no-store",signal:c.signal});
+   if(!r.ok||!r.body)throw new Error("HTTP "+r.status);
+   const rd=r.body.getReader();
+   for(;;){const{done,value}=await rd.read();if(done)break;
+    bytes+=value.length;
+    if(bytes>=maxBytes||performance.now()-t0>=maxMs){try{await rd.cancel()}catch(e){}break}}
+  }catch(e){if(!bytes)throw e}
+  finally{clearTimeout(timer)}
+  const sec=(performance.now()-t0)/1000;
+  if(bytes<150000||sec<.15)throw new Error("sample too small");
+  return bytes*8/sec/1e6; /* Mbps */}
+ async function measureBw(onProg){
+  const eps=["https://speed.cloudflare.com/__down?bytes=25000000",
+             "https://cachefly.cachefly.net/10mb.test"];
+  let best=null;
+  for(const ep of eps){
+   try{onProg&&onProg("测速中…");
+    let mbps=await dlSample(ep,3500,4000000); /* warm-up segment */
+    if(mbps>8){const m2=await dlSample(ep,4500,16000000);mbps=Math.max(mbps,m2)}
+    best=mbps;break;
+   }catch(e){/* try next endpoint */}}
+  if(best==null)throw new Error("all endpoints failed");
+  return best;}
+ document.querySelectorAll("[data-yt]").forEach(card=>{
+  const bwEl=card.querySelector(".ytbw .n"),rowsEl=card.querySelector(".ytrows"),
+        btn=card.querySelector(".ytbtn"),note=card.querySelector(".ytnote");
+  rowsEl.innerHTML=YT_Q.map(([q,need])=>
+   `<div class="ytrow"><span class="ytq">${q} <small>${need}M</small></span>`+
+   `<span class="ytbar"><i></i></span><span class="ytv" style="color:var(--mut)">待测</span></div>`).join("");
+  let running=false;
+  async function run(){if(running)return;running=true;btn.disabled=true;btn.textContent="测速中…";
+   try{const mbps=await measureBw();
+    num(bwEl,mbps,{dec:mbps<10?1:0,dur:900});
+    [...rowsEl.children].forEach((row,i)=>{
+     const[score,label,color]=ytVerdict(mbps/YT_Q[i][1]);
+     const bar=row.querySelector(".ytbar i"),v=row.querySelector(".ytv");
+     bar.style.background=color;
+     requestAnimationFrame(()=>setTimeout(()=>{bar.style.width=score+"%"},i*55));
+     v.textContent=score+"分 · "+label;v.style.color=color;});
+    const top=[...YT_Q].reverse().find(([,need])=>mbps/need>=1.5);
+    note.textContent="估算带宽约 "+mbps.toFixed(1)+" Mbps（分段下载实测，非 YouTube 官方数据）。"
+     +(top?"推荐最高流畅画质："+top[0]+"。":"当前带宽偏低，建议 360p 以下。")
+     +"实际体验还受节点延迟、YouTube 服务器与时段影响。";
+   }catch(e){bwEl.textContent="—";
+    note.textContent="测速端点暂时连不上，稍后点重新测速再试。";
+    [...rowsEl.children].forEach(row=>{row.querySelector(".ytv").textContent="测速失败"});}
+   btn.disabled=false;btn.textContent="重新测速";running=false;}
+  btn.addEventListener("click",run);
+  /* auto-run when card scrolls into view */
+  if("IntersectionObserver" in window){
+   const io2=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){io2.disconnect();run()}}),{threshold:.15});
+   io2.observe(card);
+  }else run();});
  return{$ ,esc,num,digits,jget,timed,tag,reduced};
 })();
